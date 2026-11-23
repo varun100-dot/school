@@ -182,17 +182,22 @@ if (empty($sliding_strip_items)) {
   <link rel="icon" type="image/png" href="<?php echo h($site_favicon); ?>">
   <link rel="apple-touch-icon" href="<?php echo h($site_favicon); ?>">
 
+  <!-- Google Tag Manager (Central Tag Entry Point) -->
+  <?php include dirname(__FILE__) . '/gtm-head.php'; ?>
+
   <!-- Google Analytics 4 (GA4) -->
   <?php 
   $ga_id = trim(get_setting('google_analytics_id', ''));
   $ga_enabled = ((string)get_setting('google_analytics_enabled', '0') === '1');
-  if ($ga_enabled && !empty($ga_id)): 
+  if ($ga_enabled && !empty($ga_id) && strtoupper($ga_id) !== 'GTM-K9SLLCS8'): 
   ?>
   <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo h($ga_id); ?>"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    if (typeof gtag !== 'function') {
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    }
     gtag('config', '<?php echo h($ga_id); ?>');
   </script>
   <?php endif; ?>
@@ -365,6 +370,7 @@ if (empty($sliding_strip_items)) {
   </style>
 </head>
 <body>
+<?php include dirname(__FILE__) . '/gtm-body.php'; ?>
 <?php include dirname(__FILE__) . '/meta-pixel-body.php'; ?>
 
   <?php if (!empty($is_maintenance_mode)): ?>
