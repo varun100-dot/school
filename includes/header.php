@@ -154,11 +154,14 @@ if (!empty($cms_strip_cfg['items']) && is_array($cms_strip_cfg['items'])) {
 if (empty($sliding_strip_items)) {
     $sliding_strip_items = [
         ['badge' => 'KG to 12th', 'title' => '100% Online Schooling', 'link' => ''],
-        ['badge' => '', 'title' => 'CBSE Mapped Curriculum', 'link' => ''],
         ['badge' => '', 'title' => 'Inclusive Learning & SEN Support', 'link' => ''],
         ['badge' => '', 'title' => 'Live Small-Group Interactive Classes', 'link' => ''],
         ['badge' => '', 'title' => 'Oxford Quality Curriculum Partner', 'link' => '']
     ];
+} else {
+    $sliding_strip_items = array_values(array_filter($sliding_strip_items, function ($strip_item) {
+        return stripos((string)($strip_item['title'] ?? ''), 'CBSE Mapped Curriculum') === false;
+    }));
 }
 ?>
 <!DOCTYPE html>
@@ -237,7 +240,10 @@ if (empty($sliding_strip_items)) {
       box-shadow: var(--shadow-sm);
       border-bottom: none;
       font-family: var(--font-secondary);
-      transition: padding 0.3s ease;
+      transition: box-shadow 0.25s ease;
+    }
+    .site-header.is-scrolled {
+      box-shadow: 0 4px 16px rgba(6, 43, 99, 0.10);
     }
     .header-container {
       max-width: var(--max-width);
@@ -246,13 +252,20 @@ if (empty($sliding_strip_items)) {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      transition: padding 0.25s ease;
+    }
+    .site-header.is-scrolled .header-container {
+      padding: 0.45rem 1.5rem;
     }
     .header-logo-img {
       height: 64px;
       width: auto;
       object-fit: contain;
       display: block;
-      transition: height 0.3s ease;
+      transition: height 0.25s ease;
+    }
+    .site-header.is-scrolled .header-logo-img {
+      height: 48px;
     }
     .desktop-nav {
       display: flex;
@@ -360,11 +373,22 @@ if (empty($sliding_strip_items)) {
       .header-logo-img {
         height: 52px;
       }
+      .site-header.is-scrolled .header-logo-img {
+        height: 42px;
+      }
       .desktop-nav {
         display: none;
       }
       .mobile-menu-trigger {
         display: block;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header,
+      .header-container,
+      .header-logo-img {
+        transition: none !important;
       }
     }
   </style>
@@ -380,7 +404,30 @@ if (empty($sliding_strip_items)) {
   </div>
   <?php endif; ?>
 
-  <!-- 1. Unified Top Utility Bar (Affiliation + Moving USPs + Contact) -->
+  <!-- 0. Top Moving Announcement Ticker Strip (Single Set, Absolute Top) -->
+  <?php if ($is_topbar_visible && $sliding_strip_enabled && !empty($sliding_strip_items)): ?>
+  <div class="top-ticker-strip" id="topTickerStrip" role="region" aria-label="School highlights">
+    <div class="announcement-center ticker-wrap">
+      <div class="ticker-track">
+        <?php foreach ($sliding_strip_items as $idx => $s_item): ?>
+          <div class="ticker-item">
+            <?php if (!empty($s_item['link'])): ?><a href="<?php echo h($s_item['link']); ?>" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem;"><?php endif; ?>
+            <?php if (!empty($s_item['badge'])): ?>
+              <span class="ticker-grade-pill"><?php echo h($s_item['badge']); ?></span>
+            <?php endif; ?>
+            <?php echo h($s_item['title']); ?>
+            <?php if (!empty($s_item['link'])): ?></a><?php endif; ?>
+          </div>
+          <?php if ($idx < count($sliding_strip_items) - 1): ?>
+            <span class="ticker-dot" aria-hidden="true"></span>
+          <?php endif; ?>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </div>
+  <?php endif; ?>
+
+  <!-- 1. Unified Top Information Bar (Affiliation + Contact + Socials) -->
   <?php if ($is_topbar_visible): ?>
   <div class="top-announcement-strip">
     <div class="announcement-container unified-top-bar">
@@ -389,31 +436,6 @@ if (empty($sliding_strip_items)) {
           <?php echo h($affiliation_info); ?>
         </span>
       </div>
-
-      <?php if ($sliding_strip_enabled): ?>
-      <div class="announcement-center ticker-wrap">
-        <div class="ticker-track">
-          <?php 
-          // Repeat track items for smooth CSS animation loop
-          for ($repeat = 0; $repeat < 2; $repeat++):
-            foreach ($sliding_strip_items as $s_item): 
-          ?>
-            <div class="ticker-item">
-              <?php if (!empty($s_item['link'])): ?><a href="<?php echo h($s_item['link']); ?>" style="color: inherit; text-decoration: none; display: inline-flex; align-items: center;"><?php endif; ?>
-              <?php if (!empty($s_item['badge'])): ?>
-                <span class="ticker-grade-pill"><?php echo h($s_item['badge']); ?></span>
-              <?php endif; ?>
-              <?php echo h($s_item['title']); ?>
-              <?php if (!empty($s_item['link'])): ?></a><?php endif; ?>
-            </div>
-            <span class="ticker-dot"></span>
-          <?php 
-            endforeach; 
-          endfor;
-          ?>
-        </div>
-      </div>
-      <?php endif; ?>
 
       <div class="announcement-right">
         <a href="tel:<?php echo h($phone_tel); ?>" class="announcement-link" title="Call Us: +91 <?php echo h($phone_number); ?>" aria-label="Call +91 <?php echo h($phone_number); ?>">
@@ -592,4 +614,27 @@ if (empty($sliding_strip_items)) {
         subMenu.classList.toggle('open');
       }
     }
+
+    // Sticky Header Shrink & Top Ticker Strip Scroll Controller (hysteresis prevents flicker)
+    (function() {
+      const header = document.querySelector('.site-header');
+      const tickerStrip = document.getElementById('topTickerStrip');
+      if (!header) return;
+      let isCompact = false;
+      function updateHeaderState() {
+        const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (tickerStrip) {
+          tickerStrip.classList.toggle('is-scrolled-hidden', y > 24);
+        }
+        if (!isCompact && y > 90) {
+          isCompact = true;
+          header.classList.add('is-scrolled');
+        } else if (isCompact && y < 40) {
+          isCompact = false;
+          header.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateHeaderState, { passive: true });
+      updateHeaderState();
+    })();
   </script>

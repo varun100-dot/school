@@ -475,17 +475,12 @@ $social_youtube = get_setting('social_youtube', 'https://www.youtube.com/@zuviog
     }
   </style>
 
-  <!-- Sticky Enquiry / Book a Free Demo CTA on Scroll -->
-  <div class="callback-floating-widget" id="stickyCallbackWidget" onclick="openCallbackModal()" role="button" aria-label="Book a Free Demo">
-    <div class="sticky-demo-badge">FREE</div>
-    <div class="sticky-demo-icon">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="8 14 10 16 16 10"></polyline></svg>
-    </div>
-    <div class="sticky-demo-text">
-      <span class="sticky-demo-label">Book a Free Demo</span>
-      <span class="sticky-demo-sub">Talk to Advisor &rarr;</span>
-    </div>
-  </div>
+  <!-- Accessible Go-to-Top Button (Bottom-Right, opposite WhatsApp & Call on Bottom-Left) -->
+  <button type="button" class="zuvio-go-to-top" id="zuvioGoToTop" aria-label="Back to top" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- Global Floating Call CTA -->
   <div class="floating-contact-actions" id="floatingContactActions">
@@ -927,19 +922,30 @@ $social_youtube = get_setting('social_youtube', 'https://www.youtube.com/@zuviog
       }
     });
 
-    // Sticky "Book a Free Demo" CTA on scroll
+    // Go-to-Top button visibility and smooth scroll (respecting prefers-reduced-motion)
     (function() {
-      const stickyWidget = document.getElementById('stickyCallbackWidget');
-      if (!stickyWidget) return;
-      function handleScroll() {
-        if (window.scrollY > 300) {
-          stickyWidget.classList.add('is-sticky');
+      const goTopBtn = document.getElementById('zuvioGoToTop');
+      if (!goTopBtn) return;
+      function getScrollTop() {
+        return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      }
+      function toggleGoTop() {
+        if (getScrollTop() > 400) {
+          goTopBtn.classList.add('is-visible');
         } else {
-          stickyWidget.classList.remove('is-sticky');
+          goTopBtn.classList.remove('is-visible');
         }
       }
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      handleScroll();
+      goTopBtn.addEventListener('click', () => {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const behavior = reduced ? 'auto' : 'smooth';
+        window.scrollTo({ top: 0, behavior });
+        document.documentElement.scrollTo({ top: 0, behavior });
+        document.body.scrollTo({ top: 0, behavior });
+      });
+      window.addEventListener('scroll', toggleGoTop, { passive: true });
+      document.body.addEventListener('scroll', toggleGoTop, { passive: true });
+      toggleGoTop();
     })();
   </script>
 

@@ -237,6 +237,11 @@ render_breadcrumbs($breadcrumbs);
   <!-- Clubs Filter & Grid Section -->
   <section id="clubs-grid" class="section" style="background-color: #FFFFFF; padding: 5rem 0;">
     <div class="container">
+      <?php
+        $beyond_clubs_props = ['clubs' => array_values($clubs_list)];
+      ?>
+      <script type="application/json" id="zuvio-beyond-clubs-props"><?php echo json_encode($beyond_clubs_props, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+      <div id="react-beyond-clubs" data-react-island="BeyondClubs" data-props-id="zuvio-beyond-clubs-props">
       <div class="text-center" style="max-width: 750px; margin: 0 auto 3rem auto;">
         <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-gold); text-transform: uppercase; letter-spacing: 2px;">Stage-Wise Structure</span>
         <h2 style="font-size: 2.35rem; color: var(--color-navy); margin-top: 0.5rem; font-family: var(--font-primary);">
@@ -286,6 +291,8 @@ render_breadcrumbs($breadcrumbs);
           <?php endif; ?>
         <?php endforeach; ?>
       </div>
+      </div>
+      <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
     </div>
   </section>
 

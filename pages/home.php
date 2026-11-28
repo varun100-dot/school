@@ -23,10 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_enquiry'])) {
         $captcha_input = strtoupper(trim($_POST['captcha_input'] ?? ''));
         $captcha_expected = strtoupper(trim($_POST['captcha_expected'] ?? ''));
         
-        if (empty($parent_name) || empty($email) || empty($phone) || empty($grade)) {
+        if (empty($parent_name) || empty($phone) || empty($grade)) {
             $form_status = 'error';
-            $error_message = 'Full Name, Email, Mobile Number, and Class are required.';
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error_message = 'Full Name, Mobile Number, and Class are required.';
+        } elseif ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $form_status = 'error';
             $error_message = 'Please enter a valid email address.';
         } elseif (!empty($captcha_expected) && $captcha_input !== $captcha_expected) {
@@ -689,8 +689,8 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
             </div>
 
             <div class="counsellor-field-group">
-              <label for="hero_email" class="visually-hidden">Email ID</label>
-              <input type="email" id="hero_email" name="email" placeholder="Enter Email Id*" required class="counsellor-input" value="<?php echo h($_POST['email'] ?? ''); ?>">
+              <label for="hero_email" class="visually-hidden">Email ID (Optional)</label>
+              <input type="email" id="hero_email" name="email" placeholder="Enter Email Id (Optional)" class="counsellor-input" value="<?php echo h($_POST['email'] ?? ''); ?>">
             </div>
 
             <div class="counsellor-field-group">
@@ -1279,9 +1279,19 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
       </p>
     </div>
 
-    <!-- FAQ Accordion UI -->
+    <!-- FAQ Accordion UI (React Island with PHP SEO Fallback) -->
     <div class="faq-accordion-container">
-      
+      <?php
+        $home_faq_props = [
+          'faqs' => array_values($faqs),
+          'layout' => '2col',
+          'showCategories' => false,
+          'initialOpenFirst' => true,
+          'searchPlaceholder' => 'Type a keyword to filter questions (e.g. CBSE, timings, screen time, assessment)...'
+        ];
+      ?>
+      <script type="application/json" id="zuvio-home-faq-props"><?php echo json_encode($home_faq_props, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+      <div id="react-faq-accordion" data-react-island="FAQAccordion" data-props-id="zuvio-home-faq-props">
       <!-- Live Search / Filter Input -->
       <input type="text" id="faqSearchInput" placeholder="Type a keyword to filter questions (e.g. CBSE, timings, screen time, assessment)..." class="faq-search-input" onkeyup="filterFaqs()">
 
@@ -1327,6 +1337,8 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
           <?php endforeach; ?>
         </div>
       </div>
+      </div>
+      <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2.5rem; flex-wrap: wrap; gap: 1rem;">
         <a href="/faq" class="btn btn-outline" style="border-color: var(--color-navy); color: var(--color-navy); font-weight: 600;">
@@ -1468,6 +1480,25 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
     if (inputExpected) inputExpected.value = code;
   }
   document.addEventListener('DOMContentLoaded', refreshHeroCaptcha);
+
+  // Optional Email Format Validation for Hero Enquiry Form
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroForm = document.getElementById('heroCounsellorForm');
+    const heroEmail = document.getElementById('hero_email');
+    if (heroForm && heroEmail) {
+      heroEmail.addEventListener('input', () => heroEmail.setCustomValidity(''));
+      heroForm.addEventListener('submit', (e) => {
+        const val = heroEmail.value.trim();
+        if (val !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          heroEmail.setCustomValidity('Please enter a valid email address.');
+          heroEmail.reportValidity();
+          e.preventDefault();
+        } else {
+          heroEmail.setCustomValidity('');
+        }
+      });
+    }
+  });
 
   // Featured In Responsive Slider
   let featuredIndex = 0;

@@ -693,27 +693,42 @@ function check_duplicate_enquiry_submission($email, $phone, $source, $window_sec
         }
     }
 
-    // 2. Database-level check
+    // 2. Database-level check (skip empty email to avoid matching unrelated leads with blank optional email)
     if (isset($db) && $db) {
         try {
             $driver = $db->getAttribute(PDO::ATTR_DRIVER_NAME);
-            if ($driver === 'sqlite') {
-                $check_sql = "SELECT id FROM `enquiries` 
-                              WHERE (`email` = ? OR `phone` LIKE ?) 
-                                AND `source` = ? 
-                                AND `created_at` >= datetime('now', '-' || ? || ' seconds') 
-                              LIMIT 1";
-            } else {
-                $check_sql = "SELECT id FROM `enquiries` 
-                              WHERE (`email` = ? OR `phone` LIKE ?) 
-                                AND `source` = ? 
-                                AND `created_at` >= (NOW() - INTERVAL ? SECOND) 
-                              LIMIT 1";
+            $conditions = [];
+            $params = [];
+            if ($clean_email !== '') {
+                $conditions[] = "`email` = ?";
+                $params[] = $clean_email;
             }
-            $stmt = $db->prepare($check_sql);
-            $stmt->execute([$clean_email, '%' . $clean_phone, $source, $window_seconds]);
-            if ($stmt->fetch()) {
-                return true;
+            if ($clean_phone !== '') {
+                $conditions[] = "`phone` LIKE ?";
+                $params[] = '%' . $clean_phone;
+            }
+            if (!empty($conditions)) {
+                $where_contact = '(' . implode(' OR ', $conditions) . ')';
+                $params[] = $source;
+                $params[] = $window_seconds;
+                if ($driver === 'sqlite') {
+                    $check_sql = "SELECT id FROM `enquiries` 
+                                  WHERE {$where_contact}
+                                    AND `source` = ? 
+                                    AND `created_at` >= datetime('now', '-' || ? || ' seconds') 
+                                  LIMIT 1";
+                } else {
+                    $check_sql = "SELECT id FROM `enquiries` 
+                                  WHERE {$where_contact}
+                                    AND `source` = ? 
+                                    AND `created_at` >= (NOW() - INTERVAL ? SECOND) 
+                                  LIMIT 1";
+                }
+                $stmt = $db->prepare($check_sql);
+                $stmt->execute($params);
+                if ($stmt->fetch()) {
+                    return true;
+                }
             }
         } catch (Exception $e) {
             error_log("[Duplicate Check Warning] " . $e->getMessage());

@@ -665,8 +665,10 @@ if ($source_tab === 'homepage') {
                   <div style="font-size: 0.75rem; color: var(--color-muted);"><?php echo h($row['student_name'] ?: ($row['parent_name'] . ' (Student)')); ?></div>
                   <div style="font-size: 0.75rem; color: var(--color-text); margin-top: 0.2rem;">
                     <a href="tel:<?php echo h($row['phone']); ?>" style="color: inherit; text-decoration: none;">📞 <?php echo h($row['phone']); ?></a>
-                    <span style="color: #cbd5e1; margin: 0 0.25rem;">•</span>
-                    <a href="mailto:<?php echo h($row['email']); ?>" style="color: inherit; text-decoration: none;">✉️ <?php echo h($row['email']); ?></a>
+                    <?php if (!empty(trim((string)($row['email'] ?? '')))): ?>
+                      <span style="color: #cbd5e1; margin: 0 0.25rem;">•</span>
+                      <a href="mailto:<?php echo h($row['email']); ?>" style="color: inherit; text-decoration: none;">✉️ <?php echo h($row['email']); ?></a>
+                    <?php endif; ?>
                   </div>
                 </td>
                 <td style="padding: 0.75rem 0.85rem; font-weight: 600;"><?php echo h($row['grade']); ?></td>
@@ -740,7 +742,11 @@ if ($source_tab === 'homepage') {
           </div>
           <div>
             <strong style="color: var(--color-navy); display: block; margin-bottom: 0.25rem;">Email Address:</strong>
-            <a href="mailto:<?php echo h($enq['email']); ?>" style="color: var(--color-gold); font-weight: 600;"><?php echo h($enq['email']); ?></a>
+            <?php if (!empty(trim((string)($enq['email'] ?? '')))): ?>
+              <a href="mailto:<?php echo h($enq['email']); ?>" style="color: var(--color-gold); font-weight: 600;"><?php echo h($enq['email']); ?></a>
+            <?php else: ?>
+              <span style="color: var(--color-muted);">Not provided (Optional)</span>
+            <?php endif; ?>
           </div>
           <div>
             <strong style="color: var(--color-navy); display: block; margin-bottom: 0.25rem;">Phone Number:</strong>

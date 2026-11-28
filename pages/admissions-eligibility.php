@@ -75,6 +75,11 @@ render_breadcrumbs([
         </p>
       </div>
 
+      <?php
+        $eligibility_explorer_props = ['stages' => array_values($eligibility_data['stages'])];
+      ?>
+      <script type="application/json" id="zuvio-eligibility-explorer-props"><?php echo json_encode($eligibility_explorer_props, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+      <div id="react-eligibility-explorer" data-react-island="EligibilityExplorer" data-props-id="zuvio-eligibility-explorer-props">
       <div style="background-color: #FFFFFF; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; border: 1.5px solid rgba(6, 43, 99, 0.16); max-width: 1000px; margin: 0 auto;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
           <thead>
@@ -111,6 +116,8 @@ render_breadcrumbs([
           </tbody>
         </table>
       </div>
+      </div>
+      <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
 
       <!-- Mid-Session Policy Box -->
       <div style="max-width: 1000px; margin: 2.5rem auto 0 auto; padding: 2rem 2.5rem; background-color: var(--pastel-blue); border-radius: var(--radius-md); border-left: 5px solid var(--color-gold); font-size: 0.95rem; color: var(--color-navy); line-height: 1.7; border: 1.5px solid rgba(6, 43, 99, 0.16); border-left-width: 5px;">

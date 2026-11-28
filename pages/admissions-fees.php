@@ -106,6 +106,11 @@ render_breadcrumbs([
         </p>
       </div>
 
+      <?php
+        $fee_explorer_props = ['tiers' => array_values($fees_data['tiers'])];
+      ?>
+      <script type="application/json" id="zuvio-fee-explorer-props"><?php echo json_encode($fee_explorer_props, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+      <div id="react-fee-explorer" data-react-island="FeeExplorer" data-props-id="zuvio-fee-explorer-props">
       <div style="background-color: #FFFFFF; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow-x: auto; border: 1.5px solid rgba(6, 43, 99, 0.16); max-width: 1060px; margin: 0 auto;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; min-width: 700px;">
           <thead>
@@ -142,6 +147,8 @@ render_breadcrumbs([
           </tbody>
         </table>
       </div>
+      </div>
+      <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
 
       <!-- Payment Schedule Note -->
       <div style="max-width: 1060px; margin: 2rem auto 0 auto; padding: 1.5rem 2rem; background-color: var(--color-surface-warm); border-radius: var(--radius-md); border-left: 5px solid var(--color-gold); font-size: 0.92rem; color: var(--color-navy); line-height: 1.6; border: 1.5px solid rgba(6, 43, 99, 0.16); border-left-width: 5px;">

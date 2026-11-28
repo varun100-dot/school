@@ -1005,7 +1005,9 @@ html {
     <div class="beyond-category-grid">
       <?php foreach ($categories as $cat_title => $items): ?>
         <div class="beyond-category-block">
-          <h4 class="beyond-category-block-title"><?php echo h($cat_title); ?></h4>
+          <h4 class="beyond-category-block-title">
+            <button type="button" class="zuvio-beyond-cat-trigger" data-beyond-cat="<?php echo h(strtoupper($cat_title)); ?>" aria-pressed="false" onclick="window.dispatchEvent(new CustomEvent('zuvio:select-beyond-category',{detail:{category:this.getAttribute('data-beyond-cat')}}))"><?php echo h($cat_title); ?></button>
+          </h4>
           <div class="beyond-category-links">
             <?php foreach ($items as $item): ?>
               <a href="<?php echo h($item['link']); ?>" class="beyond-category-btn">
@@ -1028,7 +1030,18 @@ html {
   <div class="beyond-container">
 
     <!-- Content: 13 programmes (Page 3 to 15 Content) -->
+    <?php
+      $beyond_prog_payload = [];
+      foreach ($programmes as $bp) {
+          $bp_full = dirname(__FILE__) . '/..' . $bp['image'];
+          $bp_v = file_exists($bp_full) ? filemtime($bp_full) : time();
+          $bp['image_src'] = $bp['image'] . '?v=' . $bp_v;
+          $beyond_prog_payload[] = $bp;
+      }
+    ?>
+    <script type="application/json" id="zuvio-beyond-programmes-props"><?php echo json_encode(['programmes' => $beyond_prog_payload], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
     <main class="beyond-content">
+      <div id="react-beyond-programmes" data-react-island="BeyondProgrammes" data-props-id="zuvio-beyond-programmes-props">
       <?php foreach ($programmes as $p): 
         // Resolve cache-busting timestamp for the image
         $image_full_path = dirname(__FILE__) . '/..' . $p['image'];
@@ -1132,6 +1145,8 @@ html {
           </div>
         </div>
       <?php endforeach; ?>
+      </div>
+      <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
     </main>
 
   </div>

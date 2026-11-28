@@ -74,6 +74,17 @@ include_once dirname(__FILE__) . '/../includes/header.php';
 <section class="section" style="background-color: #FFFFFF; min-height: 600px;">
   <div class="container" style="max-width: 960px;">
     
+    <?php
+      $page_faq_props = [
+        'faqs' => array_values($faqs),
+        'layout' => '1col',
+        'showCategories' => true,
+        'initialOpenFirst' => false,
+        'searchPlaceholder' => 'Search any topic (e.g., class duration, CBSE, NIOS, screen time, Term 2)...'
+      ];
+    ?>
+    <script type="application/json" id="zuvio-page-faq-props"><?php echo json_encode($page_faq_props, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+    <div id="react-faq-accordion" data-react-island="FAQAccordion" data-props-id="zuvio-page-faq-props">
     <!-- Search Bar -->
     <div style="margin-bottom: 2rem;">
       <input type="text" id="faqSearchInputFull" placeholder="Search any topic (e.g., class duration, CBSE, NIOS, screen time, Term 2)..." class="faq-search-input" onkeyup="filterFaqsPage()">
@@ -114,6 +125,8 @@ include_once dirname(__FILE__) . '/../includes/header.php';
         </div>
       <?php endforeach; ?>
     </div>
+    </div>
+    <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
 
     <!-- Still Have Questions Card -->
     <div style="margin-top: 4rem; background: var(--color-surface-warm); border-radius: var(--radius-lg); border: 1px solid var(--color-border); padding: 2.5rem; text-align: center;">

@@ -41,26 +41,26 @@ render_breadcrumbs([
         <?php endif; ?>
       </div>
 
-      <!-- THE ZUVIO LEARNING JOURNEY illustration strip -->
+      <!-- THE ZUVIO LEARNING JOURNEY illustration strip (Interactive Grade Triggers for React CurriculumExplorer) -->
       <div class="curriculum-process-box">
         <div class="curriculum-process-title">THE ZUVIO LEARNING JOURNEY</div>
         <div class="curriculum-process-strip curriculum-grid-4">
-          <div class="curriculum-process-block bg-green" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
+          <button type="button" class="curriculum-process-block bg-green zuvio-stage-trigger" data-stage-id="early-years" aria-pressed="false" onclick="window.dispatchEvent(new CustomEvent('zuvio:select-curriculum-stage',{detail:{stageId:'early-years'}}))" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
             <span style="font-size: 14px; font-weight: 700; opacity: 0.95; letter-spacing: 0.5px;">K-KG</span>
             <span style="font-size: 18px; font-weight: 800; text-transform: uppercase;">Explore</span>
-          </div>
-          <div class="curriculum-process-block bg-orange" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
+          </button>
+          <button type="button" class="curriculum-process-block bg-orange zuvio-stage-trigger" data-stage-id="foundation" aria-pressed="false" onclick="window.dispatchEvent(new CustomEvent('zuvio:select-curriculum-stage',{detail:{stageId:'foundation'}}))" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
             <span style="font-size: 14px; font-weight: 700; opacity: 0.95; letter-spacing: 0.5px;">Grades 1-2</span>
             <span style="font-size: 18px; font-weight: 800; text-transform: uppercase;">Build</span>
-          </div>
-          <div class="curriculum-process-block bg-blue" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
+          </button>
+          <button type="button" class="curriculum-process-block bg-blue zuvio-stage-trigger" data-stage-id="preparatory" aria-pressed="false" onclick="window.dispatchEvent(new CustomEvent('zuvio:select-curriculum-stage',{detail:{stageId:'preparatory'}}))" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
             <span style="font-size: 14px; font-weight: 700; opacity: 0.95; letter-spacing: 0.5px;">Grades 3-5</span>
             <span style="font-size: 18px; font-weight: 800; text-transform: uppercase;">Understand</span>
-          </div>
-          <div class="curriculum-process-block bg-purple" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
+          </button>
+          <button type="button" class="curriculum-process-block bg-purple zuvio-stage-trigger" data-stage-id="middle" aria-pressed="false" onclick="window.dispatchEvent(new CustomEvent('zuvio:select-curriculum-stage',{detail:{stageId:'middle'}}))" style="flex-direction: column; gap: 6px; padding: 12px 10px;">
             <span style="font-size: 14px; font-weight: 700; opacity: 0.95; letter-spacing: 0.5px;">Grades 6-8</span>
             <span style="font-size: 18px; font-weight: 800; text-transform: uppercase;">Innovate</span>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -186,6 +186,191 @@ render_breadcrumbs([
   </section>
 
 
+  <?php
+  $curriculum_explorer_props = [
+    'stages' => [
+      [
+        'id' => 'early-years',
+        'tabLabel' => 'Early Years (K–KG)',
+        'bgClass' => 'bg-soft-blue',
+        'title' => 'Early Years',
+        'subtitle' => 'Kindergarten | Explore • Play • Discover',
+        'description' => 'The Early Years are where curiosity begins. Our curriculum creates a joyful and nurturing online learning environment where children learn through stories, conversations, movement, music, exploration and play. Children are encouraged to observe, speak, listen, question, create and participate.',
+        'primaryGrid' => [
+          'heading' => 'Core Learning Areas',
+          'gridClass' => 'curriculum-grid-3',
+          'items' => [
+            ['title' => 'Early Literacy & Phonics'],
+            ['title' => 'Early Numeracy'],
+            ['title' => 'Environmental Awareness'],
+            ['title' => 'Communication & Vocabulary'],
+            ['title' => 'Creative Expression'],
+            ['title' => 'Motor & Sensory Development'],
+            ['title' => 'Social & Emotional Learning', 'span' => 1]
+          ]
+        ],
+        'dualCards' => [
+          'leftTitle' => 'Learning Experiences',
+          'leftPills' => ['Storytelling', 'Rhymes', 'Show & Tell', 'Games', 'Hands-on Activities', 'Art & Craft', 'Music & Movement', 'Interactive Digital Activities'],
+          'rightTitle' => 'Key Outcomes',
+          'rightPills' => ['Confidence', 'Curiosity', 'Communication', 'Foundational Literacy', 'Foundational Numeracy', 'Creativity', 'Independent Learning Habits']
+        ],
+        'illustration' => [
+          'title' => 'ILLUSTRATION: THE EARLY LEARNING GARDEN',
+          'blocks' => [
+            ['bgClass' => 'bg-green', 'label' => 'Language'],
+            ['bgClass' => 'bg-orange', 'label' => 'Numeracy'],
+            ['bgClass' => 'bg-blue', 'label' => 'Creativity'],
+            ['bgClass' => 'bg-purple', 'label' => 'Awareness'],
+            ['bgClass' => 'bg-teal', 'label' => 'Communication']
+          ]
+        ]
+      ],
+      [
+        'id' => 'foundation',
+        'tabLabel' => 'Foundation Stage (Grades 1–2)',
+        'bgClass' => 'bg-white',
+        'title' => 'Foundation Stage',
+        'subtitle' => 'Grades 1-2 | Build • Question • Create',
+        'description' => 'Students strengthen reading, writing and mathematical foundations while learning to ask questions, communicate ideas and connect classroom concepts with everyday experiences.',
+        'primaryGrid' => [
+          'heading' => 'Core Subjects',
+          'gridClass' => 'curriculum-grid-3',
+          'items' => [
+            ['title' => 'English'],
+            ['title' => 'Mathematics'],
+            ['title' => 'Environmental Studies'],
+            ['title' => 'Hindi / Second Language'],
+            ['title' => 'Digital Literacy', 'span' => 2]
+          ]
+        ],
+        'secondaryGrid' => [
+          'heading' => 'Beyond Academics',
+          'gridClass' => 'curriculum-grid-3',
+          'items' => [
+            ['title' => 'Art & Creativity'],
+            ['title' => 'Communication'],
+            ['title' => 'Life Skills'],
+            ['title' => 'Physical Wellness'],
+            ['title' => 'Social-Emotional Learning'],
+            ['title' => 'General Awareness']
+          ]
+        ],
+        'editorial' => [
+          'heading' => 'From Concept to Experience',
+          'text' => 'A learner may study plants, observe one at home, record its growth, discuss observations and create a mini project. The aim is to show that learning exists beyond the screen and textbook.'
+        ],
+        'keyOutcomes' => 'Reading & Writing • Numeracy • Communication • Problem-Solving • Confidence • Independent Thinking',
+        'illustration' => [
+          'title' => 'ILLUSTRATION: QUESTION TO DISCOVERY',
+          'blocks' => [
+            ['bgClass' => 'bg-green', 'label' => 'Learn'],
+            ['bgClass' => 'bg-orange', 'label' => 'Observe'],
+            ['bgClass' => 'bg-blue', 'label' => 'Record'],
+            ['bgClass' => 'bg-purple', 'label' => 'Discuss'],
+            ['bgClass' => 'bg-teal', 'label' => 'Create']
+          ]
+        ]
+      ],
+      [
+        'id' => 'preparatory',
+        'tabLabel' => 'Preparatory Stage (Grades 3–5)',
+        'bgClass' => 'bg-warm-white',
+        'title' => 'Preparatory Stage',
+        'subtitle' => 'Grades 3-5 | Understand • Apply • Collaborate',
+        'description' => 'Learning becomes increasingly interdisciplinary and application-oriented. Students move beyond knowing concepts to understanding why they matter, how they work and where they can be used.',
+        'primaryGrid' => [
+          'heading' => 'Core Subjects',
+          'gridClass' => 'curriculum-grid-3',
+          'items' => [
+            ['title' => 'English'],
+            ['title' => 'Mathematics'],
+            ['title' => 'Science'],
+            ['title' => 'Social Studies'],
+            ['title' => 'Hindi / Second Language'],
+            ['title' => 'Digital Literacy']
+          ]
+        ],
+        'secondaryGrid' => [
+          'heading' => 'Future-Ready Learning',
+          'gridClass' => 'curriculum-grid-2',
+          'items' => [
+            ['title' => 'Coding & Computational Thinking', 'desc' => 'Logical thinking and an introduction to how technology works.'],
+            ['title' => 'Communication & Public Speaking', 'desc' => 'Expressing ideas clearly and confidently.'],
+            ['title' => 'Financial Awareness', 'desc' => 'Money, saving, spending and responsible choices.'],
+            ['title' => 'Creative Arts', 'desc' => 'Imagination, design and self-expression.'],
+            ['title' => 'Life Skills', 'desc' => 'Decision-making, responsibility and independence.'],
+            ['title' => 'Health & Wellness', 'desc' => 'Healthy physical and emotional habits.'],
+            ['title' => 'Environmental Awareness', 'desc' => 'Sustainability and responsibility towards the planet.', 'span' => 2]
+          ]
+        ],
+        'keyOutcomes' => 'Conceptual Understanding • Research Skills • Collaboration • Creativity • Digital Fluency • Problem-Solving',
+        'illustration' => [
+          'title' => 'ILLUSTRATION: THE LEARNING LAB',
+          'blocks' => [
+            ['bgClass' => 'bg-green', 'label' => 'Experiment'],
+            ['bgClass' => 'bg-orange', 'label' => 'Code'],
+            ['bgClass' => 'bg-blue', 'label' => 'Research'],
+            ['bgClass' => 'bg-purple', 'label' => 'Present'],
+            ['bgClass' => 'bg-teal', 'label' => 'Collaborate']
+          ]
+        ]
+      ],
+      [
+        'id' => 'middle',
+        'tabLabel' => 'Middle School (Grades 6–8)',
+        'bgClass' => 'bg-white',
+        'title' => 'Middle School',
+        'subtitle' => 'Grades 6-8 | Think • Apply • Innovate',
+        'description' => 'Middle School marks the transition from guided learning towards greater academic independence and intellectual exploration. Students investigate ideas deeply, analyse information, participate in discussions, undertake research and apply knowledge to meaningful challenges.',
+        'primaryGrid' => [
+          'heading' => 'Core Subjects',
+          'gridClass' => 'curriculum-grid-3',
+          'items' => [
+            ['title' => 'English'],
+            ['title' => 'Mathematics'],
+            ['title' => 'Science'],
+            ['title' => 'Social Science'],
+            ['title' => 'Hindi / Second Language'],
+            ['title' => 'Digital & Technology Education']
+          ]
+        ],
+        'secondaryGrid' => [
+          'heading' => 'Future Skills',
+          'gridClass' => 'curriculum-grid-3',
+          'items' => [
+            ['title' => 'Coding & AI Awareness'],
+            ['title' => 'Entrepreneurship'],
+            ['title' => 'Financial Literacy'],
+            ['title' => 'Research & Critical Thinking'],
+            ['title' => 'Public Speaking & Communication'],
+            ['title' => 'Design Thinking'],
+            ['title' => 'Leadership'],
+            ['title' => 'Global Citizenship'],
+            ['title' => 'Career & Interest Exploration']
+          ]
+        ],
+        'editorial' => [
+          'heading' => 'Learning Experiences',
+          'text' => 'Case Studies • Research Projects • Debates • Experiments • Collaborative Assignments • Presentations • Innovation Challenges • Real-World Problem Solving'
+        ],
+        'keyOutcomes' => 'Critical Thinking • Academic Independence • Leadership • Digital Fluency • Communication • Innovation • Real-World Readiness',
+        'illustration' => [
+          'title' => 'ILLUSTRATION: FUTURE SKILLS IN ACTION',
+          'blocks' => [
+            ['bgClass' => 'bg-green', 'label' => 'AI & Code'],
+            ['bgClass' => 'bg-orange', 'label' => 'Think'],
+            ['bgClass' => 'bg-blue', 'label' => 'Lead'],
+            ['bgClass' => 'bg-purple', 'label' => 'Communicate'],
+            ['bgClass' => 'bg-teal', 'label' => 'Global']
+          ]
+        ]
+      ]
+    ]
+  ];
+  ?>
+  <script type="application/json" id="zuvio-curriculum-props"><?php echo json_encode($curriculum_explorer_props, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+  <div id="react-curriculum-explorer" data-react-island="CurriculumExplorer" data-props-id="zuvio-curriculum-props">
   <!-- PAGE 2 — EARLY YEARS (Soft Blue Background) -->
   <section class="curriculum-section bg-soft-blue">
     <div class="curriculum-container">
@@ -468,6 +653,8 @@ render_breadcrumbs([
       </div>
     </div>
   </section>
+  </div>
+  <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
 
   <!-- Separating Visual Banner to Break Monotony -->
   <section class="curriculum-visual-banner" style="background-image: linear-gradient(rgba(235, 245, 251, 0.4), rgba(235, 245, 251, 0.45)), url('/assets/images/curriculum_hero.webp'); background-size: cover; background-position: center; height: 350px; border-top: 1.5px solid var(--color-border); border-bottom: 1.5px solid var(--color-border);">

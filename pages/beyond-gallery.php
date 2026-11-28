@@ -174,7 +174,11 @@ render_breadcrumbs($breadcrumbs);
   <!-- Gallery Section -->
   <section class="section" style="background-color: #FFFFFF; padding: 5rem 0;">
     <div class="container">
-      
+      <?php
+        $beyond_gallery_props = ['items' => array_values($gallery_items)];
+      ?>
+      <script type="application/json" id="zuvio-beyond-gallery-props"><?php echo json_encode($beyond_gallery_props, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+      <div id="react-beyond-gallery" data-react-island="BeyondGallery" data-props-id="zuvio-beyond-gallery-props">
       <!-- Filter Bar -->
       <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 3.5rem;">
         <button class="gallery-filter-btn active" onclick="filterGallery('all', this)">All Moments (12)</button>
@@ -217,6 +221,8 @@ render_breadcrumbs($breadcrumbs);
           <?php endif; ?>
         <?php endforeach; ?>
       </div>
+      </div>
+      <?php require_once dirname(__FILE__) . '/../includes/react-assets.php'; render_react_island_assets(); ?>
     </div>
   </section>
 
