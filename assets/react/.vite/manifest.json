@@ -1,11 +1,83 @@
 {
   "resources/react/app.jsx": {
-    "file": "assets/app-BpU5k7WS.js",
+    "file": "assets/app-8n6DVefm.js",
     "name": "app",
     "src": "resources/react/app.jsx",
     "isEntry": true,
+    "dynamicImports": [
+      "resources/react/components/CurriculumExplorer.jsx",
+      "resources/react/components/FAQAccordion.jsx",
+      "resources/react/components/BeyondGallery.jsx",
+      "resources/react/components/BeyondClubs.jsx",
+      "resources/react/components/BeyondProgrammes.jsx",
+      "resources/react/components/FeeExplorer.jsx",
+      "resources/react/components/EligibilityExplorer.jsx"
+    ],
     "css": [
       "assets/app-B8E9NAsx.css"
+    ]
+  },
+  "resources/react/components/BeyondClubs.jsx": {
+    "file": "assets/BeyondClubs-9T2vT3DJ.js",
+    "name": "BeyondClubs",
+    "src": "resources/react/components/BeyondClubs.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/react/app.jsx"
+    ]
+  },
+  "resources/react/components/BeyondGallery.jsx": {
+    "file": "assets/BeyondGallery-DhmqGnWh.js",
+    "name": "BeyondGallery",
+    "src": "resources/react/components/BeyondGallery.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/react/app.jsx"
+    ]
+  },
+  "resources/react/components/BeyondProgrammes.jsx": {
+    "file": "assets/BeyondProgrammes-BIkIhVlo.js",
+    "name": "BeyondProgrammes",
+    "src": "resources/react/components/BeyondProgrammes.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/react/app.jsx"
+    ]
+  },
+  "resources/react/components/CurriculumExplorer.jsx": {
+    "file": "assets/CurriculumExplorer-BerFbPyg.js",
+    "name": "CurriculumExplorer",
+    "src": "resources/react/components/CurriculumExplorer.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/react/app.jsx"
+    ]
+  },
+  "resources/react/components/EligibilityExplorer.jsx": {
+    "file": "assets/EligibilityExplorer-2HqY7Gan.js",
+    "name": "EligibilityExplorer",
+    "src": "resources/react/components/EligibilityExplorer.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/react/app.jsx"
+    ]
+  },
+  "resources/react/components/FAQAccordion.jsx": {
+    "file": "assets/FAQAccordion-DSGseeD5.js",
+    "name": "FAQAccordion",
+    "src": "resources/react/components/FAQAccordion.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/react/app.jsx"
+    ]
+  },
+  "resources/react/components/FeeExplorer.jsx": {
+    "file": "assets/FeeExplorer-GYf9RWFS.js",
+    "name": "FeeExplorer",
+    "src": "resources/react/components/FeeExplorer.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/react/app.jsx"
     ]
   }
 }

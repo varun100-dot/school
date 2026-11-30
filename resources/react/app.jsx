@@ -1,22 +1,18 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/react-components.css';
-import CurriculumExplorer from './components/CurriculumExplorer.jsx';
-import FAQAccordion from './components/FAQAccordion.jsx';
-import BeyondGallery from './components/BeyondGallery.jsx';
-import BeyondClubs from './components/BeyondClubs.jsx';
-import BeyondProgrammes from './components/BeyondProgrammes.jsx';
-import FeeExplorer from './components/FeeExplorer.jsx';
-import EligibilityExplorer from './components/EligibilityExplorer.jsx';
 
-const ISLANDS = {
-  CurriculumExplorer,
-  FAQAccordion,
-  BeyondGallery,
-  BeyondClubs,
-  BeyondProgrammes,
-  FeeExplorer,
-  EligibilityExplorer,
+// Route-level code-split React island loaders.
+// Each page only downloads the chunk for the island(s) present in its DOM,
+// while preserving the server-rendered PHP fallback HTML until the chunk loads.
+const ISLAND_LOADERS = {
+  CurriculumExplorer: () => import('./components/CurriculumExplorer.jsx'),
+  FAQAccordion: () => import('./components/FAQAccordion.jsx'),
+  BeyondGallery: () => import('./components/BeyondGallery.jsx'),
+  BeyondClubs: () => import('./components/BeyondClubs.jsx'),
+  BeyondProgrammes: () => import('./components/BeyondProgrammes.jsx'),
+  FeeExplorer: () => import('./components/FeeExplorer.jsx'),
+  EligibilityExplorer: () => import('./components/EligibilityExplorer.jsx'),
 };
 
 function parseIslandProps(el) {
@@ -34,18 +30,31 @@ function parseIslandProps(el) {
   return {};
 }
 
+async function mountIsland(el) {
+  if (el.dataset.reactBooted === '1') return;
+  const name = el.getAttribute('data-react-island');
+  const loader = ISLAND_LOADERS[name];
+  if (!loader) return;
+
+  el.dataset.reactBooted = '1';
+  const props = parseIslandProps(el);
+
+  try {
+    const mod = await loader();
+    const Component = mod && mod.default ? mod.default : null;
+    if (!Component) return;
+    const root = createRoot(el);
+    root.render(<Component {...props} />);
+  } catch (err) {
+    console.error(`[React Island] Failed to load "${name}":`, err);
+    // Keep server-rendered PHP fallback intact on load failure
+  }
+}
+
 function mountIslands() {
   const containers = document.querySelectorAll('[data-react-island]');
   containers.forEach((el) => {
-    if (el.dataset.reactBooted === '1') return;
-    const name = el.getAttribute('data-react-island');
-    const Component = ISLANDS[name];
-    if (!Component) return;
-
-    const props = parseIslandProps(el);
-    el.dataset.reactBooted = '1';
-    const root = createRoot(el);
-    root.render(<Component {...props} />);
+    mountIsland(el);
   });
 }
 

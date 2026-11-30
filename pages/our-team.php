@@ -85,12 +85,12 @@ $team = [
 $additional_team = [
     [
         'name' => 'Shatakshi Sharma',
-        'designation' => 'Academic Co ordinator',
+        'designation' => 'Academic Coordinator',
         'image' => '/assets/images/team/Shatakshi%20Sharma%20-%20Academic%20Co%20ordinator.jpg'
     ],
     [
         'name' => 'Khushi Bansal',
-        'designation' => 'School Co ordinator',
+        'designation' => 'School Coordinator',
         'image' => '/assets/images/team/Khushi%20Bansal%20-%20School%20Co%20ordinator.jpg'
     ],
     [

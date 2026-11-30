@@ -728,6 +728,51 @@ render_breadcrumbs([
   }
 </style>
 
+<!-- Verified ContactPage Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://zuvioglobalschool.com/contact#webpage",
+  "url": "https://zuvioglobalschool.com/contact",
+  "name": "Contact Zuvio Global School | Admissions Helpline & Delhi",
+  "description": "Contact Zuvio Global School admissions on +91 7827262956 or visit our Pitampura, Delhi office (Mon\u2013Sat, 10 AM\u20137 PM). Book a free 1-on-1 live class demo.",
+  "isPartOf": {
+    "@id": "https://zuvioglobalschool.com/#website"
+  },
+  "mainEntity": {
+    "@type": ["School", "EducationalOrganization"],
+    "@id": "https://zuvioglobalschool.com/#organization",
+    "name": "Zuvio Global School",
+    "url": "https://zuvioglobalschool.com/",
+    "telephone": "+91-7827262956",
+    "email": "info@zuvioglobalschool.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "B-09, Lower Ground Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura",
+      "addressLocality": "New Delhi",
+      "addressRegion": "Delhi",
+      "postalCode": "110034",
+      "addressCountry": "IN"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-7827262956",
+      "email": "info@zuvioglobalschool.com",
+      "contactType": "admissions",
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi"]
+    }
+  }
+}
+</script>
+
 <?php
 include_once dirname(__FILE__) . '/../includes/footer.php';
 ?>

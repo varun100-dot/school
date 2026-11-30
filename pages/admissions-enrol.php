@@ -223,7 +223,7 @@ render_breadcrumbs([
               Our Admissions Office is available Monday to Saturday (10:00 AM – 7:00 PM IST) to assist you with eligibility questions or curriculum selection.
             </p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-              <a href="tel:+919876543210" style="color: var(--color-teal); font-weight: 700; text-decoration: none; font-size: 0.9rem;">📞 Call +91 98765 43210</a>
+              <a href="tel:+917827262956" style="color: var(--color-teal); font-weight: 700; text-decoration: none; font-size: 0.9rem;">📞 Call +91 7827262956</a>
               <a href="/faq" style="color: var(--color-navy); font-weight: 600; text-decoration: none; font-size: 0.9rem;">Read Parent FAQ &rarr;</a>
             </div>
           </div>
