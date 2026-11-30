@@ -579,8 +579,13 @@ if (empty($posts)) {
     ];
 }
 
-// Header inclusion
+// Header inclusion with approved SEO metadata
 $page_slug = 'home';
+$seo = array_merge(get_page_seo('home'), [
+    'seo_title' => 'Online School in India (KG to 12) | Zuvio Global School',
+    'og_title' => 'Online School in India (KG to 12) | Zuvio Global School',
+    'canonical_url' => 'https://zuvioglobalschool.com/'
+]);
 include_once dirname(__FILE__) . '/../includes/header.php';
 ?>
 
@@ -593,8 +598,12 @@ include_once dirname(__FILE__) . '/../includes/header.php';
 <?php 
 $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form['is_active'])) && empty($sec_hero_form['is_removed']);
 ?>
+<main id="main-content">
 <section class="hero-wrapper">
   <div class="container hero-stage">
+    <h1 style="font-family: var(--font-primary); font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: var(--color-navy-dark); font-weight: 700; line-height: 1.25; margin: 0 0 0.85rem 0; letter-spacing: -0.01em;">
+      100% Live Online School in India — Zuvio Global School
+    </h1>
     <div class="hero-stage-grid" style="<?php echo !$show_hero_form ? 'grid-template-columns: 1fr;' : ''; ?>">
       
       <!-- Left Column: Full-Width Image Banner Carousel (Dynamic DB Slides + Fallback) -->
@@ -621,7 +630,6 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
       }
       ?>
       <div class="hero-banner-image-wrapper" id="heroBannerImageCarousel" style="<?php echo !$show_hero_form ? 'width: 100%;' : ''; ?>">
-        <h1 class="visually-hidden">Global Standard Learning - Zuvio Global School</h1>
         <div class="hero-banner-slides-track">
           <?php foreach ($hero_banner_items as $idx => $item): ?>
             <div class="hero-banner-image-slide <?php echo $idx === 0 ? 'active' : ''; ?>">
@@ -1369,13 +1377,21 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
       <a href="<?php echo h($sec_cta['primary_btn_url'] ?? '/admissions#enrol'); ?>" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.05rem; background-color: var(--color-navy); border-color: var(--color-navy); color: #FFFFFF; font-weight: 700;">
         <?php echo h($sec_cta['primary_btn_text'] ?? 'Begin Your Journey'); ?>
       </a>
-      <a href="<?php echo h($sec_cta['secondary_btn_action'] ?? 'javascript:openCallbackModal()'); ?>" class="btn btn-primary btn-demo" style="padding: 1rem 2.5rem; font-size: 1.05rem; background-color: var(--color-teal); border-color: var(--color-teal); color: #FFFFFF; font-weight: 700;">
-        <?php echo h($sec_cta['secondary_btn_text'] ?? 'Book a Free Demo'); ?>
-      </a>
+      <?php $cta_sec_action = $sec_cta['secondary_btn_action'] ?? 'javascript:openCallbackModal()'; ?>
+      <?php if (stripos($cta_sec_action, 'javascript:') === 0): ?>
+        <button type="button" onclick="openCallbackModal()" class="btn btn-primary btn-demo" style="padding: 1rem 2.5rem; font-size: 1.05rem; background-color: var(--color-teal); border-color: var(--color-teal); color: #FFFFFF; font-weight: 700;">
+          <?php echo h($sec_cta['secondary_btn_text'] ?? 'Book a Free Demo'); ?>
+        </button>
+      <?php else: ?>
+        <a href="<?php echo h($cta_sec_action); ?>" class="btn btn-primary btn-demo" style="padding: 1rem 2.5rem; font-size: 1.05rem; background-color: var(--color-teal); border-color: var(--color-teal); color: #FFFFFF; font-weight: 700;">
+          <?php echo h($sec_cta['secondary_btn_text'] ?? 'Book a Free Demo'); ?>
+        </a>
+      <?php endif; ?>
     </div>
   </div>
 </section>
 <?php endif; ?>
+</main>
 
 <!-- Interactive Scripts: FAQ, Featured In Slider, and Stats Counter -->
 <script>

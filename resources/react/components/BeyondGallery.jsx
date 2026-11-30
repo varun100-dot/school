@@ -113,9 +113,12 @@ export default function BeyondGallery({ items = [] }) {
             <div style={{ position: 'relative', width: '100%', height: '220px', overflow: 'hidden', background: '#F1F5F9' }}>
               <img
                 src={item.image}
-                alt={item.title}
+                alt={item.alt || item.title}
+                width={640}
+                height={440}
+                decoding="async"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.3s' }}
-                loading="lazy"
+                loading={idx < 3 ? undefined : 'lazy'}
               />
               <div
                 style={{

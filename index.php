@@ -341,6 +341,16 @@ switch ($route) {
         $page_slug = 'blogs';
         include dirname(__FILE__) . '/pages/blogs.php';
         break;
+
+    case 'privacy-policy':
+        $page_slug = 'privacy-policy';
+        include dirname(__FILE__) . '/pages/privacy-policy.php';
+        break;
+
+    case 'refund-policy':
+        $page_slug = 'refund-policy';
+        include dirname(__FILE__) . '/pages/refund-policy.php';
+        break;
         
     case 'landing-page':
     case 'landing-page.php':

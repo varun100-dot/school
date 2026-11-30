@@ -12,55 +12,33 @@ if (!isset($_SESSION['mock_admissions_cms']) || !empty($db_adm)) {
 }
 $adm_cms = &$_SESSION['mock_admissions_cms'];
 
-$fees_data = $adm_cms['fees'] ?? [
-    'title' => 'Fee Structure 2026–2027',
-    'subtitle' => 'Transparent, predictable tuition without hidden infrastructural overheads or unexpected surcharges.',
-    'tiers' => [
-        ['grade' => 'Pre Primary', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '15,000', 'total_annual' => '66,550'],
-        ['grade' => 'Kindergarten', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '16,000', 'total_annual' => '70,950'],
-        ['grade' => 'Grade 1–2', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '19,000', 'total_annual' => '85,250'],
-        ['grade' => 'Grade 3–5', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '21,000', 'total_annual' => '95,150'],
-        ['grade' => 'Grade 6–8', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '21,000', 'total_annual' => '95,150'],
-        ['grade' => 'Grade 9–10', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '24,625', 'total_annual' => '98,500'],
-        ['grade' => 'Grade 11–12', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '26,250', 'total_annual' => '1,05,000']
-    ],
-    'payment_notes' => 'Fees to be paid on a quarterly basis between 1st to 10th of the quarter. First Quarter has to be paid at the time of admission. Q1: April–June | Q2: July–September | Q3: October–December | Q4: January–March.',
-    'complimentary_note' => 'BOOKS / LMS / ERP — COMPLIMENTARY | High-quality physical books, advanced LMS access, and ERP support are included in the annual fees.',
-    'pdf_url' => '/assets/docs/Zuvio_Academic_Calendar_2026_27.pdf'
+// School-supplied approved fee structure (Website content.docx, page 5 — SEO-035 & SEO-036)
+// Annual Total = Registration (₹500) + Admission (₹2,500) + 4 × Quarterly Tuition
+$approved_school_tiers = [
+    ['grade' => 'Pre Primary',  'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '18,000', 'total_annual' => '75,000'],
+    ['grade' => 'Kindergarten', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '18,000', 'total_annual' => '75,000'],
+    ['grade' => 'Grade 1–2',    'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '21,600', 'total_annual' => '89,400'],
+    ['grade' => 'Grade 3–5',    'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '23,700', 'total_annual' => '97,800'],
+    ['grade' => 'Grade 6–8',    'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '27,600', 'total_annual' => '1,13,400'],
+    ['grade' => 'Grade 9–10',   'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '28,650', 'total_annual' => '1,17,600'],
+    ['grade' => 'Grade 11–12',  'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '30,600', 'total_annual' => '1,25,400']
 ];
 
-// Ensure Grade 9–10 and Grade 11–12 appear even when older saved CMS fee data is loaded from DB
-if (!isset($fees_data['tiers']) || !is_array($fees_data['tiers'])) {
-    $fees_data['tiers'] = [];
-}
-$normalize_fee_grade = static function ($label) {
-    $s = strtolower(trim((string)$label));
-    $s = str_replace(["\xe2\x80\x93", "\xe2\x80\x94", 'to'], '-', $s);
-    $s = preg_replace('/[^a-z0-9]+/', '', $s);
-    return preg_replace('/^grades/', 'grade', $s);
-};
-$existing_fee_grades = [];
-foreach ($fees_data['tiers'] as $existing_tier) {
-    $existing_fee_grades[$normalize_fee_grade($existing_tier['grade'] ?? '')] = true;
-}
-$default_upper_tiers = [
-    ['grade' => 'Grade 9–10', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '24,625', 'total_annual' => '98,500'],
-    ['grade' => 'Grade 11–12', 'reg_fee' => '500', 'adm_fee' => '2,500', 'tuition_q' => '26,250', 'total_annual' => '1,05,000']
+$fees_data = [
+    'title' => $adm_cms['fees']['title'] ?? 'Fee Structure 2026–2027',
+    'subtitle' => $adm_cms['fees']['subtitle'] ?? 'Transparent, predictable tuition without hidden infrastructural overheads or unexpected surcharges.',
+    'tiers' => $approved_school_tiers,
+    'payment_notes' => 'Fees to be paid on a quarterly basis between 1st to 10th of the first month of each quarter. 1st Quarter: April – June | 2nd Quarter: July – September | 3rd Quarter: October – December | 4th Quarter: January – March.',
+    'complimentary_note' => 'BOOKS / ERP / LMS / AI CAREER COUNSELLOR / AI TUTOR — COMPLIMENTARY | High-quality advanced LMS access and ERP support included in the annual fees.',
+    'pdf_url' => $adm_cms['fees']['pdf_url'] ?? '/assets/docs/Zuvio_Academic_Calendar_2026_27.pdf'
 ];
-foreach ($default_upper_tiers as $upper_tier) {
-    $norm_key = $normalize_fee_grade($upper_tier['grade']);
-    if (!isset($existing_fee_grades[$norm_key])) {
-        $fees_data['tiers'][] = $upper_tier;
-        $existing_fee_grades[$norm_key] = true;
-    }
-}
 
 $page_slug = 'admissions-fees';
 $seo = [
-    'seo_title' => 'Fee Structure 2026–2027 — Transparent Tuition | Zuvio Global School',
-    'meta_description' => 'Official fee structure for Academic Year 2026–2027 at Zuvio Global School. Pre-Primary to Grade 12 quarterly tuition, registration, and complimentary books & LMS.',
+    'seo_title' => 'Online School Fee Structure 2026–27 (INR) | Zuvio School',
+    'meta_description' => 'Official fee structure for Academic Year 2026–2027 at Zuvio Global School. Pre-Primary to Grade 12 quarterly tuition, registration, and complimentary books, ERP, LMS & AI support.',
     'canonical_url' => BASE_URL . '/admissions/fees',
-    'og_title' => 'Fee Structure 2026–2027 — Zuvio Global School',
+    'og_title' => 'Online School Fee Structure 2026–27 (INR) | Zuvio School',
     'og_description' => 'Transparent, all-inclusive tuition without hidden overheads. Official fee matrix for Pre-Primary to Grade 12.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
@@ -152,19 +130,22 @@ render_breadcrumbs([
 
       <!-- Payment Schedule Note -->
       <div style="max-width: 1060px; margin: 2rem auto 0 auto; padding: 1.5rem 2rem; background-color: var(--color-surface-warm); border-radius: var(--radius-md); border-left: 5px solid var(--color-gold); font-size: 0.92rem; color: var(--color-navy); line-height: 1.6; border: 1.5px solid rgba(6, 43, 99, 0.16); border-left-width: 5px;">
-        <strong style="color: var(--color-navy); font-size: 0.95rem;">Payment Terms:</strong>
-        <p style="margin: 0.25rem 0 0 0; color: var(--color-text);">
+        <strong style="color: var(--color-navy); font-size: 0.95rem;">Payment Schedule &amp; Policy:</strong>
+        <p style="margin: 0.25rem 0 0.5rem 0; color: var(--color-text);">
           <?php echo h($fees_data['payment_notes']); ?>
+        </p>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--color-muted);">
+          Please review our <a href="/refund-policy" style="color: var(--color-teal); font-weight: 600; text-decoration: underline;">Refund Policy</a> before making any fee payment.
         </p>
       </div>
 
-      <!-- Complimentary Books / LMS / ERP Callout Banner -->
+      <!-- Complimentary Books / ERP / LMS / AI Callout Banner -->
       <div style="max-width: 1060px; margin: 1.5rem auto 0 auto; padding: 1.5rem 2rem; background-color: #e6f9f0; border-radius: var(--radius-md); border: 1.5px solid #a7f3d0; border-left: 5px solid #059669; font-size: 0.95rem; color: #065f46; display: flex; align-items: center; gap: 1rem;">
         <span style="font-size: 1.75rem; flex-shrink: 0;">🎁</span>
         <div>
-          <strong style="font-size: 1.05rem; display: block; margin-bottom: 0.2rem;">BOOKS / LMS / ERP — COMPLIMENTARY</strong>
+          <strong style="font-size: 1.05rem; display: block; margin-bottom: 0.2rem;">BOOKS / ERP / LMS / AI CAREER COUNSELLOR / AI TUTOR — COMPLIMENTARY</strong>
           <span style="color: #047857; font-size: 0.92rem; line-height: 1.5;">
-            High-quality physical/digital books, Oxford learning materials, advanced LMS access, and ERP support are included in the annual fees without separate technology surcharges.
+            High-quality advanced LMS access and ERP support included in the annual fees.
           </span>
         </div>
       </div>

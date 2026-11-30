@@ -169,16 +169,94 @@ if (empty($sliding_strip_items)) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <?php
+  // SEO-001 & Phase 10: Normalize canonical URL (HTTPS non-WWW) and absolute og:image URL
+  $canonical_raw = trim((string)($seo['canonical_url'] ?? ''));
+  if ($canonical_raw === '') {
+      $req_path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+      $canonical_raw = 'https://zuvioglobalschool.com' . ($req_path === '/' ? '/' : rtrim($req_path, '/'));
+  }
+  $canonical_clean = preg_replace('#^https?://(www\.)?zuvioglobalschool\.com#i', 'https://zuvioglobalschool.com', $canonical_raw);
+
+  $og_img_raw = trim((string)($seo['og_image'] ?? '/assets/images/logo.png'));
+  if ($og_img_raw === '') {
+      $og_img_raw = '/assets/images/logo.png';
+  }
+  $og_img_abs = (stripos($og_img_raw, 'http://') === 0 || stripos($og_img_raw, 'https://') === 0)
+      ? preg_replace('#^https?://(www\.)?zuvioglobalschool\.com#i', 'https://zuvioglobalschool.com', $og_img_raw)
+      : 'https://zuvioglobalschool.com/' . ltrim($og_img_raw, '/');
+  ?>
   <title><?php echo h($seo['seo_title']); ?></title>
   <meta name="description" content="<?php echo h($seo['meta_description']); ?>">
-  <link rel="canonical" href="<?php echo h($seo['canonical_url']); ?>">
+  <link rel="canonical" href="<?php echo h($canonical_clean); ?>">
   
   <!-- Open Graph -->
   <meta property="og:title" content="<?php echo h($seo['og_title']); ?>">
   <meta property="og:description" content="<?php echo h($seo['og_description']); ?>">
-  <meta property="og:image" content="<?php echo h($seo['og_image']); ?>">
+  <meta property="og:image" content="<?php echo h($og_img_abs); ?>">
+  <meta property="og:url" content="<?php echo h($canonical_clean); ?>">
   <meta property="og:type" content="website">
-  <meta name="robots" content="<?php echo h($seo['index_status']); ?>">
+  <meta name="robots" content="<?php echo h($seo['index_status'] ?? 'index, follow'); ?>">
+
+  <?php if ($current_slug === 'home'): ?>
+  <!-- Verified Organization & WebSite Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["School", "EducationalOrganization"],
+        "@id": "https://zuvioglobalschool.com/#organization",
+        "name": "Zuvio Global School",
+        "url": "https://zuvioglobalschool.com/",
+        "logo": "https://zuvioglobalschool.com/assets/images/logo.png",
+        "telephone": "+91-7827262956",
+        "email": "info@zuvioglobalschool.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "B-09, Lower Ground Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura",
+          "addressLocality": "New Delhi",
+          "addressRegion": "Delhi",
+          "postalCode": "110034",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "10:00",
+          "closes": "19:00"
+        },
+        "memberOf": [
+          {
+            "@type": "Organization",
+            "name": "International Accreditation Organization (IAO)",
+            "identifier": "IA 4883"
+          },
+          {
+            "@type": "Organization",
+            "name": "International Schools Sports Organisation (ISSO)"
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/share/1XsYWDm3rt/",
+          "https://www.instagram.com/thezuvio/",
+          "https://www.linkedin.com/company/zuvio-global-school/",
+          "https://www.youtube.com/@zuvioglobalschool"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://zuvioglobalschool.com/#website",
+        "url": "https://zuvioglobalschool.com/",
+        "name": "Zuvio Global School",
+        "publisher": {
+          "@id": "https://zuvioglobalschool.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+  <?php endif; ?>
 
   <!-- Dynamic Favicon -->
   <?php $site_favicon = get_setting('favicon_url', '/assets/images/logo.png'); ?>
@@ -526,7 +604,11 @@ if (empty($sliding_strip_items)) {
         <?php endforeach; ?>
 
         <a href="<?php echo h($primary_cta_url); ?>" class="btn btn-outline nav-cta-outline" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; border-color: var(--color-navy); margin-left: 0.5rem;"><?php echo h($primary_cta_text); ?></a>
-        <a href="<?php echo h($secondary_cta_action); ?>" class="btn btn-primary btn-demo" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; background-color: var(--color-teal); border-color: var(--color-teal); color: #fff;"><?php echo h($secondary_cta_text); ?></a>
+        <?php if (stripos($secondary_cta_action, 'javascript:') === 0): ?>
+          <button type="button" onclick="openCallbackModal()" class="btn btn-primary btn-demo" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; background-color: var(--color-teal); border-color: var(--color-teal); color: #fff;"><?php echo h($secondary_cta_text); ?></button>
+        <?php else: ?>
+          <a href="<?php echo h($secondary_cta_action); ?>" class="btn btn-primary btn-demo" style="padding: 0.55rem 1.25rem; font-size: 0.85rem; background-color: var(--color-teal); border-color: var(--color-teal); color: #fff;"><?php echo h($secondary_cta_text); ?></a>
+        <?php endif; ?>
       </nav>
       
       <!-- Mobile hamburger trigger -->
@@ -578,7 +660,11 @@ if (empty($sliding_strip_items)) {
 
     <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
       <a href="<?php echo h($primary_cta_url); ?>" class="btn btn-outline" style="width: 100%; text-align: center; border-color: var(--color-navy); color: var(--color-navy);" onclick="toggleMobileMenu(false)"><?php echo h($primary_cta_text); ?></a>
-      <a href="<?php echo h($secondary_cta_action); ?>" class="btn btn-primary" style="width: 100%; text-align: center; background-color: var(--color-teal); border-color: var(--color-teal); color: #fff;" onclick="toggleMobileMenu(false)"><?php echo h($secondary_cta_text); ?></a>
+      <?php if (stripos($secondary_cta_action, 'javascript:') === 0): ?>
+        <button type="button" class="btn btn-primary" style="width: 100%; text-align: center; background-color: var(--color-teal); border-color: var(--color-teal); color: #fff;" onclick="toggleMobileMenu(false); openCallbackModal();"><?php echo h($secondary_cta_text); ?></button>
+      <?php else: ?>
+        <a href="<?php echo h($secondary_cta_action); ?>" class="btn btn-primary" style="width: 100%; text-align: center; background-color: var(--color-teal); border-color: var(--color-teal); color: #fff;" onclick="toggleMobileMenu(false)"><?php echo h($secondary_cta_text); ?></a>
+      <?php endif; ?>
     </div>
 
     <div style="margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--color-border); font-size: 0.85rem; color: var(--color-muted);">

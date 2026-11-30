@@ -167,7 +167,11 @@ $social_youtube = get_setting('social_youtube', 'https://www.youtube.com/@zuviog
           <span class="sep">&bull;</span>
           <a href="/affiliations-accreditations">Accreditations</a>
           <span class="sep">&bull;</span>
-          <a href="javascript:void(0)" onclick="openCallbackModal()">Request Callback</a>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <span class="sep">&bull;</span>
+          <a href="/refund-policy">Refund Policy</a>
+          <span class="sep">&bull;</span>
+          <button type="button" onclick="openCallbackModal()" style="background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer;">Request Callback</button>
         </div>
       </div>
     </div>

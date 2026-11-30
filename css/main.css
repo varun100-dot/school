@@ -1321,8 +1321,8 @@ body.mobile-menu-open .floating-contact-actions {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(6, 43, 99, 0.12);
@@ -1356,12 +1356,21 @@ body.mobile-menu-open .floating-contact-actions {
 }
 
 .banner-img-dot {
+  position: relative;
   width: 8px;
   height: 8px;
+  border: none;
+  padding: 0;
   border-radius: 50%;
   background-color: rgba(6, 43, 99, 0.35);
   cursor: pointer;
   transition: all 0.25s ease;
+}
+
+.banner-img-dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 
 .banner-img-dot.active {

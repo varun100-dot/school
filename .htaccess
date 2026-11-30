@@ -1,6 +1,16 @@
 # Zuvio Global School - Apache Routing Override & Security Hardening
 RewriteEngine On
 
+# 0a. SEO-001: Force www to canonical HTTPS non-WWW in a single 301 hop (production domain only)
+RewriteCond %{HTTP_HOST} ^www\.zuvioglobalschool\.com$ [NC]
+RewriteRule ^ https://zuvioglobalschool.com%{REQUEST_URI} [R=301,L]
+
+# 0b. SEO-001: Force HTTP to HTTPS on apex domain (proxy-aware for Hostinger/LiteSpeed/Cloudflare)
+RewriteCond %{HTTP_HOST} ^zuvioglobalschool\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://zuvioglobalschool.com%{REQUEST_URI} [R=301,L]
+
 # Prevent directory browsing
 Options -Indexes
 
@@ -15,6 +25,17 @@ Options -Indexes
     Order deny,allow
     Deny from all
 </FilesMatch>
+
+# 2b. Explicitly allow public access to /robots.txt only (keeps all other .txt files blocked)
+<Files "robots.txt">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</Files>
 
 # 3. Prevent access to the private database/ documentation directory
 RewriteRule ^database/ - [F,L]

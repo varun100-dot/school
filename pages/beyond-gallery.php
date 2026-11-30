@@ -39,7 +39,8 @@ $default_gallery = [
         'category' => 'Projects & STEM',
         'category_key' => 'stem',
         'caption' => 'Young innovators assembling sensors, coding circuits, and testing automated prototypes in live STEM cohort labs.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/03_Robotics.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/03_Robotics.webp',
+        'alt' => 'Students assembling robotics sensors and circuits during a live STEM session at Zuvio Global School',
         'is_published' => 1
     ],
     [
@@ -48,7 +49,8 @@ $default_gallery = [
         'category' => 'Projects & STEM',
         'category_key' => 'stem',
         'caption' => 'Early introduction to machine learning principles, pattern recognition, and creative digital storytelling.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/01_AI_Explorers.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/01_AI_Explorers.webp',
+        'alt' => 'Young learner exploring artificial intelligence concepts on a laptop in Zuvio AI Explorers',
         'is_published' => 1
     ],
     [
@@ -57,7 +59,8 @@ $default_gallery = [
         'category' => 'Creative Arts',
         'category_key' => 'arts',
         'caption' => 'Watercolour painting, origami, tactile crafts, and mixed media art crafted during weekly global creative circles.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/12_Art_and_Craft.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/12_Art_and_Craft.webp',
+        'alt' => 'Student creating watercolour paintings and handmade crafts in a live creative arts session',
         'is_published' => 1
     ],
     [
@@ -66,7 +69,8 @@ $default_gallery = [
         'category' => 'Mind Sports',
         'category_key' => 'mind',
         'caption' => 'Learners demonstrating concentration, 3D spatial agility, and speed-solving algorithm execution.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/04_Rubiks_Cube.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/04_Rubiks_Cube.webp',
+        'alt' => 'Student solving a Rubik\'s Cube during a live Mind Sports agility workshop',
         'is_published' => 1
     ],
     [
@@ -75,7 +79,8 @@ $default_gallery = [
         'category' => 'Mind Sports',
         'category_key' => 'mind',
         'caption' => 'Tactical opening reviews and competitive tournament simulation with rated master chess instructors.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/09_Chess.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/09_Chess.webp',
+        'alt' => 'Student practicing strategic chess moves during a guided online chess mentorship class',
         'is_published' => 1
     ],
     [
@@ -84,7 +89,8 @@ $default_gallery = [
         'category' => 'Creative Arts',
         'category_key' => 'arts',
         'caption' => 'Middle school students mastering digital illustration, UI layouts, and multimedia animation tools.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/10_Digital_Media_and_Arts.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/10_Digital_Media_and_Arts.webp',
+        'alt' => 'Student designing digital illustrations and graphic layouts in a creative media class',
         'is_published' => 1
     ],
     [
@@ -93,7 +99,8 @@ $default_gallery = [
         'category' => 'Creative Arts',
         'category_key' => 'arts',
         'caption' => 'Expressive dance rhythms, classical vocal scales, and musical ensembles performed live during virtual cultural galas.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/11_Dance.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/11_Dance.webp',
+        'alt' => 'Student performing expressive dance movements during a live virtual performing arts session',
         'is_published' => 1
     ],
     [
@@ -102,7 +109,8 @@ $default_gallery = [
         'category' => 'Projects & STEM',
         'category_key' => 'stem',
         'caption' => 'Students presenting real-world product ideas, business models, and collaborative social innovation projects.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/08_Entrepreneurship.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/08_Entrepreneurship.webp',
+        'alt' => 'Student presenting a youth entrepreneurship project pitch in a live mentor session',
         'is_published' => 1
     ],
     [
@@ -111,7 +119,8 @@ $default_gallery = [
         'category' => 'Mind Sports',
         'category_key' => 'mind',
         'caption' => 'Speed calculation drills building lightning-fast mental math habits, focus, and numerical confidence.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/05_Abacus.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/05_Abacus.webp',
+        'alt' => 'Student practicing rapid mental arithmetic with an abacus during a live workshop',
         'is_published' => 1
     ],
     [
@@ -120,7 +129,8 @@ $default_gallery = [
         'category' => 'Life Skills',
         'category_key' => 'stem',
         'caption' => 'Practical exploration of budgeting, smart saving, currency exchange, and real-world trade concepts.',
-        'image' => '/assets/images/Zuvio_Beyond_Website_Images/07_Financial_Literacy.jpg',
+        'image' => '/assets/images/Zuvio_Beyond_Website_Images/07_Financial_Literacy.webp',
+        'alt' => 'Student learning budgeting and financial literacy concepts in an interactive online masterclass',
         'is_published' => 1
     ]
 ];
@@ -133,8 +143,20 @@ $seo = [
     'canonical_url' => 'https://zuvioglobalschool.com/beyond/gallery',
     'og_title' => 'Photo Gallery — Zuvio Global School',
     'og_description' => 'A visual window into vibrant online schooling: live classes, project builds, and creative celebrations.',
-    'og_image' => '/assets/images/Students learning in classroom.png'
+    'og_image' => '/assets/images/Students learning in classroom.webp'
 ];
+
+$gallery_schema_images = [];
+foreach ($gallery_items as $gi) {
+    if (empty($gi['is_published'])) continue;
+    $img_abs = 'https://zuvioglobalschool.com/' . str_replace(' ', '%20', ltrim((string)$gi['image'], '/'));
+    $gallery_schema_images[] = [
+        '@type' => 'ImageObject',
+        'name' => $gi['title'],
+        'description' => $gi['caption'],
+        'contentUrl' => $img_abs
+    ];
+}
 
 $breadcrumbs = [
     ['label' => 'Home', 'url' => '/'],
@@ -190,13 +212,13 @@ render_breadcrumbs($breadcrumbs);
 
       <!-- Gallery Grid -->
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
-        <?php foreach ($gallery_items as $item): ?>
-          <?php if (!empty($item['is_published'])): ?>
+        <?php $g_idx = 0; foreach ($gallery_items as $item): ?>
+          <?php if (!empty($item['is_published'])): $g_idx++; ?>
             <div class="gallery-card" data-cat="<?php echo h($item['category_key'] ?? 'all'); ?>" onclick="openLightbox('<?php echo h($item['image']); ?>', '<?php echo h(addslashes($item['title'])); ?>', '<?php echo h(addslashes($item['caption'])); ?>')" style="background: #FFFFFF; border-radius: var(--radius-lg); border: 1.5px solid rgba(6, 43, 99, 0.16); box-shadow: var(--shadow-sm); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
               
               <!-- Image Container -->
               <div style="position: relative; width: 100%; height: 220px; overflow: hidden; background: #F1F5F9;">
-                <img src="<?php echo h($item['image']); ?>" alt="<?php echo h($item['title']); ?>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;" loading="lazy">
+                <img src="<?php echo h($item['image']); ?>" alt="<?php echo h($item['alt'] ?? $item['title']); ?>" width="640" height="440" decoding="async" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s;"<?php echo $g_idx > 3 ? ' loading="lazy"' : ''; ?>>
                 <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(3, 27, 66, 0.85); color: #FFFFFF; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 12px; backdrop-filter: blur(4px); text-transform: uppercase;">
                   <?php echo h($item['category']); ?>
                 </div>
@@ -233,7 +255,7 @@ render_breadcrumbs($breadcrumbs);
         &times;
       </button>
       <div style="max-height: 550px; overflow: hidden; background: #000; text-align: center;">
-        <img id="lightboxImg" src="" alt="" style="max-height: 550px; max-width: 100%; object-fit: contain;">
+        <img id="lightboxImg" alt="" style="max-height: 550px; max-width: 100%; object-fit: contain;">
       </div>
       <div style="padding: 1.75rem 2rem;">
         <h3 id="lightboxTitle" style="font-size: 1.35rem; color: var(--color-navy); font-family: var(--font-primary); margin: 0 0 0.5rem 0;"></h3>
@@ -322,6 +344,16 @@ function closeLightbox(e) {
   modal.style.display = 'none';
   document.body.style.overflow = 'auto';
 }
+</script>
+
+<script type="application/ld+json">
+<?php echo json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'ImageGallery',
+    'name' => 'Life at Zuvio Global School — Photo Gallery',
+    'url' => 'https://zuvioglobalschool.com/beyond/gallery',
+    'associatedMedia' => $gallery_schema_images
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT); ?>
 </script>
 
 <?php include_once dirname(__FILE__) . '/../includes/footer.php'; ?>
