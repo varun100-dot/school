@@ -44,11 +44,11 @@ $calendar_data = $adm_cms['calendar'] ?? [
 
 $page_slug = 'admissions-calendar';
 $seo = [
-    'seo_title' => 'Academic Calendar 2026–2027 — Key Dates & Terms | Zuvio Global School',
-    'meta_description' => 'View the official Zuvio Global School Academic Calendar 2026–2027. Term 1 & Term 2 dates, examination windows, holidays, and downloadable PDF schedule.',
+    'seo_title' => 'Academic Calendar 2026–27 — Term Dates & Exams | Zuvio',
+    'meta_description' => 'View Zuvio Global School\'s 2026–27 Academic Calendar: Term 1 (Apr–Sep) & Term 2 (Oct–Mar) dates, exams, holidays, rolling entry & downloadable PDF.',
     'canonical_url' => BASE_URL . '/admissions/calendar',
-    'og_title' => 'Academic Calendar 2026–2027 — Zuvio Global School',
-    'og_description' => 'Download official session calendar, term schedules, holiday lists, and assessment milestones for K–12 online schooling.',
+    'og_title' => 'Academic Calendar 2026–27 — Term Dates & Exams | Zuvio',
+    'og_description' => 'View Zuvio Global School\'s 2026–27 Academic Calendar: Term 1 (Apr–Sep) & Term 2 (Oct–Mar) dates, exams, holidays, rolling entry & downloadable PDF.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -70,7 +70,7 @@ render_breadcrumbs([
         Annual Timelines &amp; Schedules
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        <?php echo h($calendar_data['title']); ?>
+        Academic Calendar 2026–2027: Terms, Assessments &amp; Milestones
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         <?php echo h($calendar_data['subtitle']); ?>

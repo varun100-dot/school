@@ -164,11 +164,11 @@ $resources_data = $ac_cms['resources'] ?? [
 
 $page_slug = 'academics';
 $seo = [
-    'seo_title' => 'Academics & Technology | Zuvio Global School',
-    'meta_description' => 'Comprehensive academics at Zuvio Global School: US-grade LMS, Indian & International curricula, dedicated Special Education, Electives, and NEP 2020 alignment.',
+    'seo_title' => 'Online School Academics, LMS & AI Learning | Zuvio School',
+    'meta_description' => 'Explore Zuvio Global School\'s CBSE-mapped online academics, live interactive LMS, parent portal, small batches, SEN support, and NEP 2020 pedagogy.',
     'canonical_url' => 'https://zuvioglobalschool.com/academics',
-    'og_title' => 'Academics & Technology — Zuvio Global School',
-    'og_description' => 'Explore Zuvio’s complete academic ecosystem: LMS, CRM, ERP, teacher/student tools, inclusive SEN support, and future-ready curricula.',
+    'og_title' => 'Online School Academics, LMS & AI Learning | Zuvio School',
+    'og_description' => 'Explore Zuvio Global School\'s CBSE-mapped online academics, live interactive LMS, parent portal, small batches, SEN support, and NEP 2020 pedagogy.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -188,8 +188,8 @@ render_breadcrumbs([
       Academic Architecture & Pedagogy
     </span>
     <h1 style="font-size: 3rem; color: var(--color-navy-dark); margin: 0 0 1rem 0; font-family: var(--font-primary); font-weight: 700; line-height: 1.2;">
-      Future-Ready Academics & Learning Technology
-    </h1>
+        Future-Ready Online Academics, Live LMS &amp; Digital Learning Ecosystem
+      </h1>
     <p style="font-size: 1.12rem; color: var(--color-text); line-height: 1.7; margin: 0 auto; max-width: 760px;">
       Where rigorous curriculum standards meet progressive online teaching, dedicated Special Education, modern LMS tools, and personalized pathways designed for every child.
     </p>

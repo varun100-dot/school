@@ -27,11 +27,11 @@ $electives = $ac_cms['electives'] ?? [
 
 $page_slug = 'electives';
 $seo = [
-    'seo_title' => 'Electives, Languages & Future Skills | Zuvio Global School',
-    'meta_description' => 'Explore Zuvio’s rich elective offerings: 8 Indian regional languages, 5 world languages, Coding & Robotics, Public Speaking, and Financial Literacy.',
+    'seo_title' => 'Online School Electives, Languages & Coding Clubs | Zuvio',
+    'meta_description' => 'Choose from 8 Indian languages, 5 foreign languages (French, Spanish, German), coding, robotics, debate & financial literacy at Zuvio Global School.',
     'canonical_url' => BASE_URL . '/electives',
-    'og_title' => 'Electives, Languages & Future Skills — Zuvio Global School',
-    'og_description' => 'Discover regional languages, foreign languages, and 21st-century future skill electives integrated into our K–12 curriculum.',
+    'og_title' => 'Online School Electives, Languages & Coding Clubs | Zuvio',
+    'og_description' => 'Choose from 8 Indian languages, 5 foreign languages (French, Spanish, German), coding, robotics, debate & financial literacy at Zuvio Global School.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -53,7 +53,7 @@ render_breadcrumbs([
         Holistic Development
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        Electives &amp; Future Skills
+        Electives, World Languages &amp; 21st-Century Future Skills
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         Expanding children's cognitive horizons through Indian languages, foreign languages, and hands-on 21st-century skill clubs.

@@ -249,11 +249,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_enquiry'])) {
 
 $page_slug = 'contact';
 $seo = [
-    'seo_title' => 'Contact Us & Enquire Now | Zuvio Global School',
-    'meta_description' => 'Connect with Zuvio Global School. Reach our academic counsellors, enquire about admissions, view office hours, and locate our Delhi campus office.',
+    'seo_title' => 'Contact Zuvio Global School | Admissions Helpline & Delhi',
+    'meta_description' => 'Contact Zuvio Global School admissions on +91 7827262956 or visit our Pitampura, Delhi office (Mon–Sat, 10 AM–7 PM). Book a free 1-on-1 live class demo.',
     'canonical_url' => BASE_URL . '/contact',
-    'og_title' => 'Contact Us | Zuvio Global School',
-    'og_description' => 'Get in touch with Zuvio Global School. Submit an enquiry, call our academic desk, or visit our office at ITL Twin Tower, Pitampura, Delhi.',
+    'og_title' => 'Contact Zuvio Global School | Admissions Helpline & Delhi',
+    'og_description' => 'Contact Zuvio Global School admissions on +91 7827262956 or visit our Pitampura, Delhi office (Mon–Sat, 10 AM–7 PM). Book a free 1-on-1 live class demo.',
     'og_image' => '/assets/images/logo.png',
     'index_status' => 'index, follow'
 ];
@@ -280,7 +280,7 @@ render_breadcrumbs([
         <?php echo h($details['badge']); ?>
       </span>
       <h1 style="font-size: 2.8rem; font-family: var(--font-primary); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: #FFFFFF; letter-spacing: -0.5px;">
-        <?php echo h($details['heading']); ?>
+        Contact Zuvio Global School — Admissions &amp; Academic Office
       </h1>
       <p style="font-size: 1.1rem; line-height: 1.65; color: #E2E8F0; margin: 0; font-weight: 300;">
         <?php echo h($details['subheading']); ?>

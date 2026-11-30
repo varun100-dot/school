@@ -579,11 +579,13 @@ if (empty($posts)) {
     ];
 }
 
-// Header inclusion with approved SEO metadata
+// Header inclusion with approved SEO metadata (Devlofox audit + verified claims)
 $page_slug = 'home';
 $seo = array_merge(get_page_seo('home'), [
-    'seo_title' => 'Online School in India (KG to 12) | Zuvio Global School',
-    'og_title' => 'Online School in India (KG to 12) | Zuvio Global School',
+    'seo_title' => 'Zuvio Global School | Live Online CBSE-Mapped School India',
+    'meta_description' => 'Live interactive K-12 online schooling mapped to CBSE & NEP 2020. IAO accredited, Oxford Quality partner, 15:1 small batches & SEN support. Book a free demo.',
+    'og_title' => 'Zuvio Global School | Live Online CBSE-Mapped School India',
+    'og_description' => 'Live interactive K-12 online schooling mapped to CBSE & NEP 2020. IAO accredited, Oxford Quality partner, 15:1 small batches & SEN support. Book a free demo.',
     'canonical_url' => 'https://zuvioglobalschool.com/'
 ]);
 include_once dirname(__FILE__) . '/../includes/header.php';
@@ -602,8 +604,8 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
 <section class="hero-wrapper">
   <div class="container hero-stage">
     <h1 style="font-family: var(--font-primary); font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: var(--color-navy-dark); font-weight: 700; line-height: 1.25; margin: 0 0 0.85rem 0; letter-spacing: -0.01em;">
-      100% Live Online School in India — Zuvio Global School
-    </h1>
+        100% Live Online School in India — Personalised Learning Beyond Boundaries
+      </h1>
     <div class="hero-stage-grid" style="<?php echo !$show_hero_form ? 'grid-template-columns: 1fr;' : ''; ?>">
       
       <!-- Left Column: Full-Width Image Banner Carousel (Dynamic DB Slides + Fallback) -->

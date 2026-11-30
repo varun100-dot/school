@@ -80,11 +80,11 @@ $default_achievers = [
 $achievers_list = $beyond_cms['student_achievers'] ?? $default_achievers;
 
 $seo = [
-    'seo_title' => 'Student Achievers | Star Kids of Zuvio Global School',
-    'meta_description' => 'Celebrating the remarkable achievements of Zuvio Global School students across sports, taekwondo, chess, creative arts, and mathematics olympiads.',
+    'seo_title' => 'Student Achievers & Star Kids | Zuvio Global School',
+    'meta_description' => 'Celebrate Zuvio Global School\'s student achievers excelling in math olympiads, chess tournaments, taekwondo, arts & leadership alongside live classes.',
     'canonical_url' => 'https://zuvioglobalschool.com/beyond/student-achievers',
-    'og_title' => 'Student Achievers — Zuvio Global School',
-    'og_description' => 'Our Star Kids who excel in diverse areas: from international olympiads to martial arts championships and creative arts.',
+    'og_title' => 'Student Achievers & Star Kids | Zuvio Global School',
+    'og_description' => 'Celebrate Zuvio Global School\'s student achievers excelling in math olympiads, chess tournaments, taekwondo, arts & leadership alongside live classes.',
     'og_image' => '/assets/images/Students learning in classroom.png'
 ];
 
@@ -110,7 +110,7 @@ render_breadcrumbs($breadcrumbs);
         Hall of Fame &bull; Beyond Academics
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); color: #FFFFFF; line-height: 1.2; margin-bottom: 1.25rem;">
-        Student Achievements &amp; Star Kids
+        Student Achievers: Celebrating Talent Beyond the Classroom
       </h1>
       <p style="font-size: 1.15rem; color: rgba(255, 255, 255, 0.9); line-height: 1.7; margin-bottom: 2rem;">
         Meet our Star Kids who excel in diverse arenas. From Taekwondo tournaments to competitive chess, creative design, and mathematics olympiads, we celebrate each learner's passion and perseverance.

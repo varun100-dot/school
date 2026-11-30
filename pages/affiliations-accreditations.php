@@ -7,11 +7,11 @@ safe_session_start();
 
 $page_slug = 'affiliations-accreditations';
 $seo = [
-    'seo_title' => 'Affiliations & Accreditations — ISSO, IAO, Oxford Quality | Zuvio Global School',
-    'meta_description' => 'Verify Zuvio Global School’s official educational affiliations: IAO Accredited (Affiliation No: IA 4883), ISSO Sports Member, and Oxford Quality Partner.',
+    'seo_title' => 'Accreditations & Affiliations (IAO, ISSO) | Zuvio School',
+    'meta_description' => 'Verify Zuvio Global School\'s IAO Accreditation (IA 4883), ISSO Sports Membership, Oxford Quality partnership, and CBSE-mapped / NIOS recognition pathways.',
     'canonical_url' => BASE_URL . '/affiliations-accreditations',
-    'og_title' => 'Affiliations & Accreditations — Zuvio Global School',
-    'og_description' => 'Committed to world-class educational benchmarks and certified international standards. Explore our IAO, ISSO, and Oxford Quality credentials.',
+    'og_title' => 'Accreditations & Affiliations (IAO, ISSO) | Zuvio School',
+    'og_description' => 'Verify Zuvio Global School\'s IAO Accreditation (IA 4883), ISSO Sports Membership, Oxford Quality partnership, and CBSE-mapped / NIOS recognition pathways.',
     'og_image' => '/assets/images/iao-logo.png',
     'index_status' => 'index, follow'
 ];
@@ -33,7 +33,7 @@ render_breadcrumbs([
         Global Trust &amp; Standards
       </span>
       <h1 style="font-size: clamp(1.85rem, 5vw + 0.5rem, 2.85rem); font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2; word-break: break-word;">
-        Affiliations &amp; Accreditations
+        Affiliations, Accreditations &amp; Academic Recognition
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 720px;">
         Affiliation No: IA 4883 &bull; IAO Accredited &bull; ISSO Member &bull; Oxford Quality Curriculum

@@ -9,6 +9,15 @@ $ac_cms = get_json_setting('cms_academics', $_SESSION['mock_academics_cms'] ?? [
 $curr = $ac_cms['curriculum'] ?? [];
 
 $page_slug = 'our-curriculum';
+$seo = [
+    'seo_title' => 'CBSE-Mapped Online Curriculum (KG to Grade 12) | Zuvio',
+    'meta_description' => 'Explore Zuvio Global School\'s NEP 2020 & CBSE-mapped online curriculum from Kindergarten to Grade 12, featuring Oxford thematic learning, coding & AI.',
+    'canonical_url' => 'https://zuvioglobalschool.com/curriculum',
+    'og_title' => 'CBSE-Mapped Online Curriculum (KG to Grade 12) | Zuvio',
+    'og_description' => 'Explore Zuvio Global School\'s NEP 2020 & CBSE-mapped online curriculum from Kindergarten to Grade 12, featuring Oxford thematic learning, coding & AI.',
+    'og_image' => '/assets/images/curriculum_hero.webp',
+    'index_status' => 'index, follow'
+];
 include_once dirname(__FILE__) . '/../includes/header.php';
 
 render_breadcrumbs([
@@ -24,7 +33,9 @@ render_breadcrumbs([
   <section class="curriculum-section bg-white" style="padding-top: 40px;">
     <div class="curriculum-container">
       <div class="curriculum-section-header" style="text-align: center;">
-        <h1 class="curriculum-hero-title"><?php echo h(!empty($curr['hero_title']) ? $curr['hero_title'] : 'CURRICULUM INSIGHTS'); ?></h1>
+        <h1 class="curriculum-hero-title">
+        CBSE-Mapped &amp; NEP 2020 Online Curriculum (Kindergarten to Grade 12)
+      </h1>
         <p class="curriculum-section-subtitle"><?php echo h(!empty($curr['hero_subtitle']) ? $curr['hero_subtitle'] : 'A Future-Ready Learning Journey | Kindergarten to Grade 12'); ?></p>
       </div>
 

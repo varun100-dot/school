@@ -138,11 +138,11 @@ $default_gallery = [
 $gallery_items = $beyond_cms['gallery'] ?? $default_gallery;
 
 $seo = [
-    'seo_title' => 'Photo Gallery | School Life & Activities | Zuvio Global School',
-    'meta_description' => 'Browse photos of live online classrooms, robotics projects, chess championships, arts showcases, and student events at Zuvio Global School.',
+    'seo_title' => 'Virtual Classroom & Activity Photo Gallery | Zuvio School',
+    'meta_description' => 'See real moments inside Zuvio Global School: live interactive classes, robotics labs, AI workshops, chess mentorship, creative arts & youth pitches.',
     'canonical_url' => 'https://zuvioglobalschool.com/beyond/gallery',
-    'og_title' => 'Photo Gallery — Zuvio Global School',
-    'og_description' => 'A visual window into vibrant online schooling: live classes, project builds, and creative celebrations.',
+    'og_title' => 'Virtual Classroom & Activity Photo Gallery | Zuvio School',
+    'og_description' => 'See real moments inside Zuvio Global School: live interactive classes, robotics labs, AI workshops, chess mentorship, creative arts & youth pitches.',
     'og_image' => '/assets/images/Students learning in classroom.webp'
 ];
 
@@ -180,7 +180,7 @@ render_breadcrumbs($breadcrumbs);
         Moments &bull; Activities &bull; Showcase
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); color: #FFFFFF; line-height: 1.2; margin-bottom: 1.25rem;">
-        Life at Zuvio Global School
+        Life at Zuvio Global School: Virtual Classroom &amp; Activity Gallery
       </h1>
       <p style="font-size: 1.15rem; color: rgba(255, 255, 255, 0.9); line-height: 1.7; margin-bottom: 2rem;">
         A visual journey into our daily online schooling: interactive learning, collaborative projects, creative showcases, and vibrant student community milestones.

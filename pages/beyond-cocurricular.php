@@ -188,11 +188,11 @@ $hybrid_campus_facets = $beyond_cms['hybrid_campus'] ?? [
 ];
 
 $seo = [
-    'seo_title' => 'Co-Curricular & Global Clubs | Zuvio Global School',
-    'meta_description' => 'Explore 15+ co-curricular clubs, arts, chess, robotics, debate and the Hybrid Experiential Campus at Zuvio Global School. Stage-wise enrichment for curious minds.',
+    'seo_title' => 'Online School Co-Curricular Clubs, Chess, Dance & STEM',
+    'meta_description' => 'Explore 15+ live co-curricular clubs at Zuvio Global School: Classical & Western dance, chess, debate, Rubik\'s cube, yoga, robotics & ISSO sports.',
     'canonical_url' => 'https://zuvioglobalschool.com/beyond/co-curricular',
-    'og_title' => 'Co-Curricular & Global Clubs — Zuvio Global School',
-    'og_description' => '15+ Activities Beyond the Classroom. From classical dance to robotics and competitive chess, nurturing every child’s individual spark.',
+    'og_title' => 'Online School Co-Curricular Clubs, Chess, Dance & STEM',
+    'og_description' => 'Explore 15+ live co-curricular clubs at Zuvio Global School: Classical & Western dance, chess, debate, Rubik\'s cube, yoga, robotics & ISSO sports.',
     'og_image' => '/assets/images/Students learning in classroom.png'
 ];
 
@@ -218,7 +218,7 @@ render_breadcrumbs($breadcrumbs);
         Global Clubs &bull; Co-Curricular
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); color: #FFFFFF; line-height: 1.2; margin-bottom: 1.25rem;">
-        15+ Activities Beyond the Classroom
+        Co-Curricular Clubs, Sports &amp; Hybrid Experiential Learning
       </h1>
       <p style="font-size: 1.15rem; color: rgba(255, 255, 255, 0.9); line-height: 1.7; margin-bottom: 2rem;">
         Every child has a spark. Our comprehensive co-curricular programme is designed to discover, nurture, and elevate it across arts, strategy, technology, and physical wellness.

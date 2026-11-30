@@ -22,11 +22,11 @@ $nep = $ac_cms['nep_2020'] ?? [
 
 $page_slug = 'nep-2020';
 $seo = [
-    'seo_title' => 'NEP 2020 & NCF Compliance | Zuvio Global School',
-    'meta_description' => 'Discover how Zuvio Global School implements India’s National Education Policy 2020 (NEP 2020) & NCF: 5+3+3+4 stage design, experiential pedagogy, and holistic 360° assessments.',
+    'seo_title' => 'NEP 2020 & NCF Aligned Online Schooling | Zuvio School',
+    'meta_description' => 'See how Zuvio Global School implements India\'s NEP 2020 5+3+3+4 structure, Holistic Progress Cards, three-language formula & experiential online learning.',
     'canonical_url' => BASE_URL . '/nep-2020',
-    'og_title' => 'NEP 2020 & NCF Compliance — Zuvio Global School',
-    'og_description' => 'Experiential, discovery-based, and interdisciplinary learning mapped to the NEP 2020 5+3+3+4 framework.',
+    'og_title' => 'NEP 2020 & NCF Aligned Online Schooling | Zuvio School',
+    'og_description' => 'See how Zuvio Global School implements India\'s NEP 2020 5+3+3+4 structure, Holistic Progress Cards, three-language formula & experiential online learning.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -48,7 +48,7 @@ render_breadcrumbs([
         <?php echo h($nep['subtitle'] ?? 'National Education Policy 2020 Alignment'); ?>
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        <?php echo h($nep['title']); ?>
+        NEP 2020 &amp; National Curriculum Framework (NCF) Implementation at Zuvio
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         <?php echo h($nep['desc']); ?>

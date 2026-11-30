@@ -48,11 +48,11 @@ foreach ($faqs as $f) {
 
 $page_slug = 'faq';
 $seo = [
-    'seo_title' => 'Parent FAQ — Online Schooling | Zuvio Global School',
-    'meta_description' => 'Comprehensive answers to parent questions regarding live class timings, CBSE curriculum mapping, Oxford thematic learning, AI integration, assessments, and screen time balance.',
+    'seo_title' => 'Online Schooling FAQs — Recognition, Fees & Timings | Zuvio',
+    'meta_description' => 'Get clear answers on online school validity in India, CBSE-mapped curriculum, NIOS pathways, class timings, screen time & school transfers at Zuvio.',
     'canonical_url' => BASE_URL . '/faq',
-    'og_title' => 'Parent FAQ — Online Schooling | Zuvio Global School',
-    'og_description' => 'A complete guide for parents to understand Zuvio’s 100% online schooling model.',
+    'og_title' => 'Online Schooling FAQs — Recognition, Fees & Timings | Zuvio',
+    'og_description' => 'Get clear answers on online school validity in India, CBSE-mapped curriculum, NIOS pathways, class timings, screen time & school transfers at Zuvio.',
     'og_image' => '/assets/images/logo.png',
     'index_status' => 'index, follow'
 ];
@@ -64,7 +64,9 @@ include_once dirname(__FILE__) . '/../includes/header.php';
 <section style="background-color: var(--pastel-blue); padding: 5rem 1.5rem; text-align: center; border-bottom: 1px solid var(--color-border);">
   <div class="container" style="max-width: 800px;">
     <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-gold); text-transform: uppercase; letter-spacing: 2px;">Parent Guide</span>
-    <h1 style="font-size: 3rem; color: var(--color-navy-dark); margin: 0.5rem 0 1rem 0; font-family: var(--font-primary);">Parent FAQ — Online Schooling</h1>
+    <h1 style="font-size: 3rem; color: var(--color-navy-dark); margin: 0.5rem 0 1rem 0; font-family: var(--font-primary);">
+        Parent FAQs: Everything You Need to Know About Online Schooling at Zuvio
+      </h1>
     <p style="font-size: 1.12rem; color: var(--color-text); line-height: 1.7;">
       A quick guide for parents to understand Zuvio's online schooling model, curriculum, assessments, communication and student support.
     </p>

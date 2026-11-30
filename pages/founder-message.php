@@ -7,11 +7,11 @@ safe_session_start();
 
 $page_slug = 'founder-message';
 $seo = [
-    'seo_title' => 'Founder’s Message | Zuvio Global School',
-    'meta_description' => 'Learning Without Boundaries. Growing With Purpose. Read the official Founder’s Message on our educational philosophy, vision, and child-centered online schooling.',
+    'seo_title' => 'Founder\'s Message — Pragya & Deepak Jain | Zuvio School',
+    'meta_description' => 'Read the Founder\'s Message from Zuvio Global School\'s leadership on personalised live online schooling, neuroinclusive education, and NEP 2020 readiness.',
     'canonical_url' => BASE_URL . '/founder-message',
-    'og_title' => 'Founder’s Message | Zuvio Global School',
-    'og_description' => 'Learning Without Boundaries. Growing With Purpose. A message from the Founder of Zuvio Global School.',
+    'og_title' => 'Founder\'s Message — Pragya & Deepak Jain | Zuvio School',
+    'og_description' => 'Read the Founder\'s Message from Zuvio Global School\'s leadership on personalised live online schooling, neuroinclusive education, and NEP 2020 readiness.',
     'og_image' => '/assets/images/Profile_Images/Pragya_Professional_Profile.webp',
     'index_status' => 'index, follow'
 ];
@@ -29,7 +29,9 @@ render_breadcrumbs([
 <section style="background-color: var(--pastel-blue); padding: 5rem 1.5rem; text-align: center; border-bottom: 1px solid var(--color-border);">
   <div class="container" style="max-width: 800px;">
     <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-gold); text-transform: uppercase; letter-spacing: 2px;">Leadership & Vision</span>
-    <h1 style="font-size: 3rem; color: var(--color-navy-dark); margin: 0.5rem 0 1rem 0; font-family: var(--font-primary);">Founder’s Message</h1>
+    <h1 style="font-size: 3rem; color: var(--color-navy-dark); margin: 0.5rem 0 1rem 0; font-family: var(--font-primary);">
+        Founder's Message: Learning Without Boundaries, Growing With Purpose
+      </h1>
     <p style="font-size: 1.25rem; font-family: var(--font-primary); font-style: italic; color: var(--color-teal); margin: 0;">
       “Learning Without Boundaries. Growing With Purpose.”
     </p>

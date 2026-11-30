@@ -33,11 +33,11 @@ $enrol_data = $adm_cms['enrol'] ?? [
 
 $page_slug = 'admissions-enrol';
 $seo = [
-    'seo_title' => 'Enrol Now — Online School Admissions 2026–2027 | Zuvio Global School',
-    'meta_description' => 'Apply for admissions 2026–2027 at Zuvio Global School. 5-step enrolment process, required documents checklist, and online application form for K–12.',
+    'seo_title' => 'Enrol Now — Online School Application 2026–27 | Zuvio',
+    'meta_description' => 'Apply online for Zuvio Global School 2026–27 admissions in 5 simple steps. View required documents, submit your application & get a counselor call in 24h.',
     'canonical_url' => BASE_URL . '/admissions/enrol-now',
-    'og_title' => 'Enrol Now — Zuvio Global School',
-    'og_description' => 'Admissions open for Academic Year 2026–2027. Simple 5-step online enrolment process and required documents checklist.',
+    'og_title' => 'Enrol Now — Online School Application 2026–27 | Zuvio',
+    'og_description' => 'Apply online for Zuvio Global School 2026–27 admissions in 5 simple steps. View required documents, submit your application & get a counselor call in 24h.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -59,7 +59,7 @@ render_breadcrumbs([
         Admissions Open &bull; Session 2026–2027
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        Enrol Your Child at Zuvio
+        Enrol Online for Academic Session 2026–2027
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         Join a borderless, accredited online learning community. Complete the simple enrolment process below to secure your child’s seat.

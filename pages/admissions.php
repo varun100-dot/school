@@ -20,11 +20,11 @@ $overview = $adm_cms['overview'] ?? [
 
 $page_slug = 'admissions';
 $seo = [
-    'seo_title' => 'Admissions & Enrolment — Academic Year 2026–2027 | Zuvio Global School',
-    'meta_description' => 'Admissions Open 2026–2027. Explore dedicated pages for Enrol Now, Eligibility criteria, Academic Calendar, Transparent Fees, and Parent FAQs.',
+    'seo_title' => 'Online School Admissions 2026–27 (KG–12) | Zuvio School',
+    'meta_description' => 'Admissions open for 2026–27 & mid-session entry at Zuvio Global School. Check 5-step enrolment, NEP age eligibility, quarterly fees & book a free live demo.',
     'canonical_url' => BASE_URL . '/admissions',
-    'og_title' => 'Admissions & Enrolment — Zuvio Global School',
-    'og_description' => 'A seamless, supportive onboarding journey for K–12 online schooling. Explore enrolment steps, eligibility matrix, term dates, and fees.',
+    'og_title' => 'Online School Admissions 2026–27 (KG–12) | Zuvio School',
+    'og_description' => 'Admissions open for 2026–27 & mid-session entry at Zuvio Global School. Check 5-step enrolment, NEP age eligibility, quarterly fees & book a free live demo.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -46,7 +46,7 @@ render_breadcrumbs([
         <?php echo h($overview['hero_badge'] ?? 'Academic Year 2026–2027'); ?>
       </span>
       <h1 style="font-size: 3rem; color: var(--color-navy-dark); margin: 0.5rem 0 1rem 0; font-family: var(--font-primary); font-weight: 700; line-height: 1.2;">
-        <?php echo h($overview['hero_title']); ?>
+        Online School Admissions 2026–2027 — Enrolment Guide
       </h1>
       <p style="font-size: 1.15rem; color: var(--color-text); line-height: 1.7; margin: 0 auto; max-width: 740px;">
         <?php echo h($overview['hero_subtitle']); ?>

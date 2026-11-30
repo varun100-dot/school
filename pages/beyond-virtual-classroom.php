@@ -104,11 +104,11 @@ $default_videos = [
 $videos_list = $beyond_cms['virtual_classroom'] ?? $default_videos;
 
 $seo = [
-    'seo_title' => 'Inside the Virtual Classroom | Zuvio Global School',
-    'meta_description' => 'Watch real recorded highlights from live online classes, student activity sessions, robotics clubs, and cultural showcases at Zuvio Global School.',
+    'seo_title' => 'Inside Our Live Virtual Classroom (Videos) | Zuvio School',
+    'meta_description' => 'Watch real live online classes, student STEM activities, robotics jams & cultural showcases inside Zuvio Global School\'s interactive virtual classroom.',
     'canonical_url' => 'https://zuvioglobalschool.com/beyond/virtual-classroom',
-    'og_title' => 'Inside the Virtual Classroom — Zuvio Global School',
-    'og_description' => 'See how our teachers and students interact in real-time. Watch live classroom sessions, co-curricular workshops, and student performances.',
+    'og_title' => 'Inside Our Live Virtual Classroom (Videos) | Zuvio School',
+    'og_description' => 'Watch real live online classes, student STEM activities, robotics jams & cultural showcases inside Zuvio Global School\'s interactive virtual classroom.',
     'og_image' => '/assets/images/Students learning in classroom.png'
 ];
 
@@ -134,7 +134,7 @@ render_breadcrumbs($breadcrumbs);
         Video Showcase &bull; Learning in Action
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); color: #FFFFFF; line-height: 1.2; margin-bottom: 1.25rem;">
-        Inside the Virtual Classroom
+        Inside the Zuvio Virtual Classroom: Watch Live Learning in Action
       </h1>
       <p style="font-size: 1.15rem; color: rgba(255, 255, 255, 0.9); line-height: 1.7; margin-bottom: 2rem;">
         Curious about what live online schooling looks and feels like? Watch authentic classroom recordings, student discussions, co-curricular clubs, and creative performances.

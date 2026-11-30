@@ -82,13 +82,28 @@ if (count($parts) >= 2) {
     $author_initials = strtoupper(substr($author_name, 0, 1));
 }
 
+// Report-recommended SEO metadata for specific blog slugs (verified claims, fallback to DB per-post metadata)
+$blog_slug_seo_map = [
+    'is-online-school-valid-in-india-what-parents-should-know-in-2026' => [
+        'seo_title' => 'Is Online School Valid in India (2026)? CBSE & NIOS Guide',
+        'meta_description' => 'Understand online school validity in India in 2026. Learn the difference between CBSE-mapped curriculum, NIOS board certification, and school transfers.',
+    ],
+    'student-life-of-a-homeschooled-child' => [
+        'seo_title' => 'Student Life in Online Homeschooling | Daily Routine Guide',
+        'meta_description' => 'What does daily student life look like in an Indian online school? Explore live class routines, peer friendships, clubs & balanced screen time.',
+    ],
+];
+$slug_override = $blog_slug_seo_map[$post['slug'] ?? ''] ?? [];
+$resolved_blog_title = $slug_override['seo_title'] ?? ($post['seo_title'] ?: ($post['title'] . ' | Zuvio Global School'));
+$resolved_blog_desc = $slug_override['meta_description'] ?? ($post['meta_description'] ?: ($post['excerpt'] ?: 'Read the latest educational insights from Zuvio Global School.'));
+
 // Override SEO metrics for header.php
 $seo = [
-    'seo_title' => $post['seo_title'] ?: ($post['title'] . ' | Zuvio Global School'),
-    'meta_description' => $post['meta_description'] ?: ($post['excerpt'] ?: 'Read the latest educational insights from Zuvio Global School.'),
+    'seo_title' => $resolved_blog_title,
+    'meta_description' => $resolved_blog_desc,
     'canonical_url' => $post['canonical_url'] ?: ('https://zuvioglobalschool.com/blogs/' . $post['slug']),
-    'og_title' => $post['title'],
-    'og_description' => $post['excerpt'] ?: 'Educational perspectives and campus stories from Zuvio Global School.',
+    'og_title' => $resolved_blog_title,
+    'og_description' => $resolved_blog_desc,
     'og_image' => $post['featured_image'] ?: '/assets/images/logo.png',
     'index_status' => 'index, follow'
 ];

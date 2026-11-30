@@ -28,11 +28,11 @@ $special_ed = $ac_cms['special_ed'] ?? [
 
 $page_slug = 'special-education';
 $seo = [
-    'seo_title' => 'Special Education & Inclusive Learning | Zuvio Global School',
-    'meta_description' => 'Dedicated Special Education (SEN) and neuroinclusive learning at Zuvio Global School. IEP programs for ADHD, autism, dyslexia, and diverse cognitive strengths.',
+    'seo_title' => 'Online Special Education & Neuroinclusive School | Zuvio',
+    'meta_description' => 'Sensory-safe online schooling for ADHD, Autism, Dyslexia & diverse learners. Custom IEPs, certified Special Educators & small live classes at Zuvio.',
     'canonical_url' => BASE_URL . '/special-education',
-    'og_title' => 'Special Education & Inclusive Learning — Zuvio Global School',
-    'og_description' => 'Every Child Learns. Every Child Belongs. Discover our sensory-friendly online schooling, IEP framework, and specialized educator team.',
+    'og_title' => 'Online Special Education & Neuroinclusive School | Zuvio',
+    'og_description' => 'Sensory-safe online schooling for ADHD, Autism, Dyslexia & diverse learners. Custom IEPs, certified Special Educators & small live classes at Zuvio.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -54,7 +54,7 @@ render_breadcrumbs([
         <?php echo h($special_ed['kicker'] ?? 'Every Child Learns. Every Child Belongs.'); ?>
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        <?php echo h($special_ed['title']); ?>
+        Inclusive Online Schooling &amp; Special Education (SEN) Support
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         Providing a sensory-safe, patient, and empowering academic home for neurodivergent minds and children with diverse learning needs.

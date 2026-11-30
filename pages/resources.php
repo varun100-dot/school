@@ -20,11 +20,11 @@ $resources_data = $ac_cms['resources'] ?? [
 
 $page_slug = 'resources';
 $seo = [
-    'seo_title' => 'Academic Resources & Academic Calendar | Zuvio Global School',
-    'meta_description' => 'Access Zuvio Global School’s learning materials: Oxford Content Books, digital libraries, printable worksheets, and official Academic Calendar 2026–27 PDF.',
+    'seo_title' => 'Digital Library, Oxford Books & LMS Resources | Zuvio',
+    'meta_description' => 'Explore Zuvio Global School\'s learning resources: Oxford University Press books, NCERT digital guides, PhET STEM labs, coding sandbox & masterclasses.',
     'canonical_url' => BASE_URL . '/resources',
-    'og_title' => 'Academic Resources & Academic Calendar — Zuvio Global School',
-    'og_description' => 'Comprehensive academic materials, Oxford books, digital simulations, and downloadable Academic Calendar 2026–27.',
+    'og_title' => 'Digital Library, Oxford Books & LMS Resources | Zuvio',
+    'og_description' => 'Explore Zuvio Global School\'s learning resources: Oxford University Press books, NCERT digital guides, PhET STEM labs, coding sandbox & masterclasses.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -46,7 +46,7 @@ render_breadcrumbs([
         Learning Materials &amp; Repositories
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        Academic Resources
+        Academic Resources, Digital Library &amp; Interactive STEM Tools
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         Everything students and parents need for academic success — curated textbooks, digital libraries, and official school schedules.

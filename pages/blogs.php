@@ -48,6 +48,15 @@ if ($db) {
 }
 
 $page_slug = 'blogs';
+$seo = [
+    'seo_title' => 'Online Schooling & Homeschooling Blog | Zuvio School',
+    'meta_description' => 'Expert guides on online schooling validity in India, CBSE & NEP 2020 homeschooling, child socialization, and future skills from Zuvio Global School.',
+    'canonical_url' => 'https://zuvioglobalschool.com/blogs',
+    'og_title' => 'Online Schooling & Homeschooling Blog | Zuvio School',
+    'og_description' => 'Expert guides on online schooling validity in India, CBSE & NEP 2020 homeschooling, child socialization, and future skills from Zuvio Global School.',
+    'og_image' => '/assets/images/logo.png',
+    'index_status' => 'index, follow'
+];
 include_once dirname(__FILE__) . '/../includes/header.php';
 ?>
 

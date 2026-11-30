@@ -137,11 +137,11 @@ $additional_team = [
 
 $page_slug = 'our-team';
 $seo = [
-    'seo_title' => 'Our Team — Leadership & Faculty | Zuvio Global School',
-    'meta_description' => 'Meet the passionate educational leaders, directors, and expert mentors shaping borderless, child-centric learning at Zuvio Global School.',
+    'seo_title' => 'Leadership & Certified Teachers | Zuvio Global School',
+    'meta_description' => 'Meet the educators, directors, and SEN specialists behind Zuvio Global School. Qualified live teachers delivering small-group CBSE-mapped online classes.',
     'canonical_url' => BASE_URL . '/our-team',
-    'og_title' => 'Our Team — Zuvio Global School',
-    'og_description' => 'Meet the visionaries, educators, and mentors guiding Zuvio Global School students worldwide.',
+    'og_title' => 'Leadership & Certified Teachers | Zuvio Global School',
+    'og_description' => 'Meet the educators, directors, and SEN specialists behind Zuvio Global School. Qualified live teachers delivering small-group CBSE-mapped online classes.',
     'og_image' => '/assets/images/Profile_Images/Pragya_Professional_Profile.webp',
     'index_status' => 'index, follow'
 ];
@@ -163,7 +163,7 @@ render_breadcrumbs([
         People Behind Zuvio
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        Our Leadership Team
+        Meet Our Leadership Team &amp; Certified Online Educators
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 720px;">
         Experienced educators, passionate visionaries, and strategic pioneers committed to child-centric, borderless learning.

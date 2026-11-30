@@ -26,11 +26,11 @@ $eligibility_data = $adm_cms['eligibility'] ?? [
 
 $page_slug = 'admissions-eligibility';
 $seo = [
-    'seo_title' => 'Eligibility & Age Criteria — Grade Placement Guidelines | Zuvio Global School',
-    'meta_description' => 'Grade placement & age eligibility guidelines aligned with NEP 2020 at Zuvio Global School. Early Years to Grade 12 live class timings and transfer policies.',
+    'seo_title' => 'Online School Eligibility & Age Criteria 2026–27 | Zuvio',
+    'meta_description' => 'Check NEP 2020 grade-wise age eligibility, daily live class hours, mid-term bridge plans & CBSE/ICSE/IB transfer rules at Zuvio Global School.',
     'canonical_url' => BASE_URL . '/admissions/eligibility',
-    'og_title' => 'Eligibility & Age Criteria — Zuvio Global School',
-    'og_description' => 'Age norms in alignment with NEP 2020 guidelines. Grade-wise live class durations, mid-session admission bridge plans, and international transfer rules.',
+    'og_title' => 'Online School Eligibility & Age Criteria 2026–27 | Zuvio',
+    'og_description' => 'Check NEP 2020 grade-wise age eligibility, daily live class hours, mid-term bridge plans & CBSE/ICSE/IB transfer rules at Zuvio Global School.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -52,7 +52,7 @@ render_breadcrumbs([
         Grade Placement Guidelines
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        <?php echo h($eligibility_data['title']); ?>
+        Admission Eligibility, NEP 2020 Age Criteria &amp; Transfer Guidelines
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         <?php echo h($eligibility_data['subtitle']); ?>

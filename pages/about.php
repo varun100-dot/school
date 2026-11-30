@@ -371,11 +371,11 @@ $awards = $cms['awards'] ?? $default_awards;
 // Page Meta & Header
 $page_slug = 'about';
 $seo = [
-    'seo_title' => 'About Us — Zuvio Global School | Learning Without Boundaries',
-    'meta_description' => 'Discover Zuvio Global School — an accredited, child-centric online school combining academic rigor with flexibility, personalised pathways, and inclusive learning.',
+    'seo_title' => 'About Zuvio Global School | Vision, Leadership & Quality',
+    'meta_description' => 'Discover Zuvio Global School\'s child-centric online schooling model, leadership team, Oxford Quality partnership, and IAO accreditation. Learn our story.',
     'canonical_url' => 'https://zuvioglobalschool.com/about',
-    'og_title' => 'About Us — Zuvio Global School',
-    'og_description' => 'Reimagining education for a world without boundaries. Learn about our vision, values, approach, team, and global accreditations.',
+    'og_title' => 'About Zuvio Global School | Vision, Leadership & Quality',
+    'og_description' => 'Discover Zuvio Global School\'s child-centric online schooling model, leadership team, Oxford Quality partnership, and IAO accreditation. Learn our story.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -396,8 +396,8 @@ render_breadcrumbs([
       <?php echo h($story['subtitle'] ?? 'About Zuvio'); ?>
     </span>
     <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-      <?php echo h($story['title']); ?>
-    </h1>
+        About Zuvio Global School: Education Designed Around Every Child
+      </h1>
     <p style="font-size: 1.12rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 720px;">
       Reimagining education for a world without boundaries — where every child has the freedom to learn, explore, and grow.
     </p>

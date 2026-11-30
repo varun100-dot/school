@@ -36,10 +36,10 @@ $fees_data = [
 $page_slug = 'admissions-fees';
 $seo = [
     'seo_title' => 'Online School Fee Structure 2026–27 (INR) | Zuvio School',
-    'meta_description' => 'Official fee structure for Academic Year 2026–2027 at Zuvio Global School. Pre-Primary to Grade 12 quarterly tuition, registration, and complimentary books, ERP, LMS & AI support.',
+    'meta_description' => 'Check Zuvio Global School\'s 2026–27 quarterly & annual tuition fees from Pre-Primary to Grade 12. Includes Oxford books, live LMS, ERP & zero hidden fees.',
     'canonical_url' => BASE_URL . '/admissions/fees',
     'og_title' => 'Online School Fee Structure 2026–27 (INR) | Zuvio School',
-    'og_description' => 'Transparent, all-inclusive tuition without hidden overheads. Official fee matrix for Pre-Primary to Grade 12.',
+    'og_description' => 'Check Zuvio Global School\'s 2026–27 quarterly & annual tuition fees from Pre-Primary to Grade 12. Includes Oxford books, live LMS, ERP & zero hidden fees.',
     'og_image' => '/assets/images/about_us_hero.jpg',
     'index_status' => 'index, follow'
 ];
@@ -61,7 +61,7 @@ render_breadcrumbs([
         Transparent Investment
       </span>
       <h1 style="font-size: 2.85rem; font-family: var(--font-primary); margin-bottom: 1rem; color: var(--color-navy-dark); font-weight: 700; line-height: 1.2;">
-        <?php echo h($fees_data['title']); ?>
+        Zuvio Global School Fee Structure 2026–2027 (Quarterly &amp; Annual)
       </h1>
       <p style="font-size: 1.15rem; font-weight: 500; line-height: 1.6; color: var(--color-text); margin: 0 auto; max-width: 740px;">
         <?php echo h($fees_data['subtitle']); ?>
