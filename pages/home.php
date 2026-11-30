@@ -626,8 +626,8 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
           <?php foreach ($hero_banner_items as $idx => $item): ?>
             <div class="hero-banner-image-slide <?php echo $idx === 0 ? 'active' : ''; ?>">
               <picture>
-                <source srcset="<?php echo h($item['webp']); ?>" type="image/webp">
-                <img src="<?php echo h($item['image']); ?>" alt="<?php echo h($item['alt']); ?>" class="hero-banner-img" width="1400" height="680">
+                <source srcset="<?php echo h(str_replace(' ', '%20', $item['webp'])); ?>" type="image/webp">
+                <img src="<?php echo h($item['image']); ?>" alt="<?php echo h($item['alt']); ?>" class="hero-banner-img" width="1400" height="680"<?php echo $idx === 0 ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'; ?>>
               </picture>
             </div>
           <?php endforeach; ?>
@@ -778,7 +778,7 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
 
       <!-- Supporting Graphic Visual -->
       <div class="about-zuvio-visual" style="border-radius: var(--radius-lg); overflow: hidden; border: 1.5px solid rgba(6, 43, 99, 0.16); box-shadow: var(--shadow-md); position: relative;">
-        <img src="<?php echo h($sec_about['image'] ?? '/assets/images/Teacher interacting with students.webp'); ?>" alt="<?php echo h($sec_about['image_title'] ?? 'Teacher interacting with students at Zuvio Global School'); ?>" loading="lazy" style="width: 100%; height: 380px; object-fit: cover; display: block;">
+        <img src="<?php echo h($sec_about['image'] ?? '/assets/images/Teacher interacting with students.webp'); ?>" alt="<?php echo h($sec_about['image_title'] ?? 'Teacher interacting with students at Zuvio Global School'); ?>" width="600" height="380" loading="lazy" decoding="async" style="width: 100%; height: 380px; object-fit: cover; display: block;">
         <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, rgba(3,27,66,0.92) 0%, rgba(3,27,66,0) 100%); padding: 1.5rem 1.25rem 1rem 1.25rem; color: #FFFFFF;">
           <p style="font-weight: 700; font-size: 1rem; margin: 0; color: var(--color-gold);"><?php echo h($sec_about['image_title'] ?? 'Learning Beyond Boundaries'); ?></p>
           <p style="font-size: 0.82rem; margin: 0; color: #E2E8F0;"><?php echo h($sec_about['image_subtitle'] ?? 'Personalised, 100% Live Online Schooling • Kindergarten to Grade 12'); ?></p>
@@ -1074,7 +1074,7 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
         <div class="accreditation-feature-card">
           <div>
             <div class="accreditation-logo-wrapper">
-              <img src="<?php echo h($acc['logo']); ?>" alt="<?php echo h($acc['name']); ?> Logo" loading="lazy">
+              <img src="<?php echo h($acc['logo']); ?>" alt="<?php echo h($acc['name']); ?> Logo" width="120" height="60" loading="lazy" decoding="async">
             </div>
             <h3 style="font-size: 1.25rem; color: var(--color-navy); font-family: var(--font-primary); margin-bottom: 0.35rem;"><?php echo h($acc['name']); ?></h3>
             <h4 style="font-size: 0.88rem; color: var(--color-teal); font-weight: 600; margin-bottom: 1rem;"><?php echo h($acc['subtitle']); ?></h4>
@@ -1209,7 +1209,7 @@ $show_hero_form = (!isset($sec_hero_form['is_active']) || !empty($sec_hero_form[
       <!-- Founder Portrait & Metadata -->
       <div class="founder-portrait-col">
         <div class="founder-portrait-frame">
-          <img src="<?php echo h($sec_founder['portrait'] ?? '/assets/images/Profile_Images/Pragya_Professional_Profile.webp'); ?>" alt="<?php echo h($sec_founder['author_name'] ?? 'Founder'); ?> of Zuvio Global School" loading="lazy">
+          <img src="<?php echo h($sec_founder['portrait'] ?? '/assets/images/Profile_Images/Pragya_Professional_Profile.webp'); ?>" alt="<?php echo h($sec_founder['author_name'] ?? 'Founder'); ?> of Zuvio Global School" width="400" height="480" loading="lazy" decoding="async">
         </div>
         <h3 style="font-size: 1.35rem; color: var(--color-navy); font-family: var(--font-primary); margin-bottom: 0.25rem;"><?php echo h($sec_founder['author_name'] ?? 'Founder'); ?></h3>
         <p style="font-size: 0.85rem; color: var(--color-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;"><?php echo h($sec_founder['author_title'] ?? 'Zuvio Global School'); ?></p>

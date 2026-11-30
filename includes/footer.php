@@ -33,7 +33,7 @@ $social_youtube = get_setting('social_youtube', 'https://www.youtube.com/@zuviog
         <a href="/" title="Zuvio Global School">
           <picture>
             <source srcset="/assets/images/logo.webp" type="image/webp">
-            <img src="<?php echo h($logo_path); ?>" alt="Zuvio Global School" class="footer-logo" loading="lazy" width="160" height="58">
+            <img src="<?php echo h($logo_path); ?>" alt="Zuvio Global School" class="footer-logo" loading="lazy" decoding="async" width="73" height="70">
           </picture>
         </a>
         <p class="brand-tagline">Learning Beyond Boundaries</p>

@@ -221,13 +221,24 @@ if (empty($sliding_strip_items)) {
   </script>
   <?php endif; ?>
 
+  <!-- Font Preconnect & Non-Blocking Google Fonts (replaces CSS @import waterfall) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+
   <?php 
+  $vars_version = '';
+  $vars_filepath = dirname(__FILE__) . '/../css/variables.css';
+  if (file_exists($vars_filepath)) {
+      $vars_version = '?v=' . substr(md5_file($vars_filepath), 0, 8);
+  }
   $css_version = '';
   $css_filepath = dirname(__FILE__) . '/../css/main.css';
   if (file_exists($css_filepath)) {
       $css_version = '?v=' . substr(md5_file($css_filepath), 0, 8);
   }
   ?>
+  <link rel="stylesheet" href="/css/variables.css<?php echo $vars_version; ?>">
   <link rel="stylesheet" href="/css/main.css<?php echo $css_version; ?>">
   
   <style>
@@ -482,7 +493,7 @@ if (empty($sliding_strip_items)) {
       <a href="/" title="Zuvio Global School Home">
         <picture>
           <source srcset="/assets/images/logo.webp" type="image/webp">
-          <img src="<?php echo h($logo_path); ?>" alt="Zuvio Global School" class="header-logo-img" width="180" height="64">
+          <img src="<?php echo h($logo_path); ?>" alt="Zuvio Global School" class="header-logo-img" width="66" height="64" decoding="async">
         </picture>
       </a>
       
@@ -532,7 +543,7 @@ if (empty($sliding_strip_items)) {
   <!-- Mobile Navigation Drawer with Accordions -->
   <div class="mobile-nav-drawer" id="mobileNavDrawer">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">
-      <img src="<?php echo h($logo_path); ?>" alt="Zuvio Global School" style="height: 42px; width: auto;">
+      <img src="<?php echo h($logo_path); ?>" alt="Zuvio Global School" width="44" height="42" loading="lazy" decoding="async" style="height: 42px; width: auto;">
       <button class="mobile-close-btn" onclick="toggleMobileMenu(false)">&times;</button>
     </div>
 

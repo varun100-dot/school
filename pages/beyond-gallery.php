@@ -21,7 +21,7 @@ $default_gallery = [
         'category' => 'Live Classes',
         'category_key' => 'live',
         'caption' => 'Students engaged in active peer dialogue, interactive whiteboard problem-solving, and live questioning with mentors.',
-        'image' => '/assets/images/Students learning in classroom.png',
+        'image' => '/assets/images/Students learning in classroom.webp',
         'is_published' => 1
     ],
     [
@@ -30,7 +30,7 @@ $default_gallery = [
         'category' => 'Live Classes',
         'category_key' => 'live',
         'caption' => 'Dedicated educator providing 1-on-1 pacing support, ensuring every student is seen, heard, and guided with care.',
-        'image' => '/assets/images/Teacher interacting with students.png',
+        'image' => '/assets/images/Teacher interacting with students.webp',
         'is_published' => 1
     ],
     [
