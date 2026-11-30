@@ -1,5 +1,48 @@
 User-agent: *
 Allow: /
+
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /database/
+Disallow: /includes/
+
+User-agent: Applebot
+Allow: /
 Disallow: /admin/
 Disallow: /database/
 Disallow: /includes/
