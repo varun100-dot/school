@@ -123,7 +123,7 @@ $canonical_url = "https://zuvioglobalschool.com/gcc-online-school/";
             <h1 class="gcc-hero-belongs-h1">
               <span class="gcc-belongs-navy">Every Child</span>
               <span class="gcc-belongs-gold-row">
-                <span class="gcc-belongs-gold">Belongs</span>
+                <span class="gcc-belongs-gold">Belongs at Zuvio Global School.</span>
                 <svg class="gcc-belongs-heart" width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                   <path d="M24 38.5C24 38.5 9 29.2 9 18.8C9 13.9 12.8 10.5 17.2 10.5C20.2 10.5 22.7 12.2 24 14.6C25.3 12.2 27.8 10.5 30.8 10.5C35.2 10.5 39 13.9 39 18.8C39 29.2 24 38.5 24 38.5Z" stroke="#C89328" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                   <line x1="37" y1="6" x2="40" y2="3" stroke="#C89328" stroke-width="2.2" stroke-linecap="round"/>
@@ -135,7 +135,7 @@ $canonical_url = "https://zuvioglobalschool.com/gcc-online-school/";
             </h1>
 
             <p class="gcc-hero-sub">
-              An inclusive, flexible and supportive online school where every learner can grow, learn and thrive.
+             Learns at their own pace and thrives through inclusive, personalised education.
             </p>
 
             <!-- Three Circular Gold Icon Highlights (Exact Reference Layout) -->
