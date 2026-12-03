@@ -972,7 +972,7 @@ $csrf_token = generate_csrf_token();
       <!-- Footer Bottom -->
       <div class="n12-footer-bottom">
         <div>
-          © <?= date('Y') ?> Zuvio Global School. All rights reserved.
+          © <?= date('Y') ?> Zuvio Learning Private Limited. All rights reserved.
         </div>
         <div class="n12-footer-bottom-links">
           <a href="/privacy-policy/">Privacy Policy</a>

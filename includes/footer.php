@@ -12,7 +12,13 @@ $office_timings = get_setting('office_timings', 'Monday–Saturday, 10:00 AM–7
 if ($office_timings === '10-7' || $office_timings === '10-7 AM - PM') {
     $office_timings = 'Monday–Saturday, 10:00 AM–7:00 PM';
 }
-$copyright = get_setting('copyright', '© 2026 Zuvio Global School. All rights reserved.');
+$copyright = get_setting('copyright', '© 2026 Zuvio Learning Private Limited. All rights reserved.');
+if (stripos($copyright, 'Zuvio Learning Private Limited') === false) {
+    $copyright = str_ireplace('Zuvio Global School', 'Zuvio Learning Private Limited', $copyright);
+    if (stripos($copyright, 'Zuvio Learning Private Limited') === false) {
+        $copyright = '© 2026 Zuvio Learning Private Limited. All rights reserved.';
+    }
+}
 $logo_path = get_setting('logo_url', '/assets/images/logo.png');
 
 $social_insta = get_setting('social_instagram', 'https://www.instagram.com/thezuvio/');
