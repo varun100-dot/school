@@ -1,0 +1,1715 @@
+/* ==========================================================================
+   Zuvio Global School — GCC Online School Landing Page Stylesheet
+   Palette & layout derived from approved GCC reference designs
+   ========================================================================== */
+
+:root {
+  --gcc-navy: #0A2647;
+  --gcc-navy-dark: #061A33;
+  --gcc-teal: #0A6C74;
+  --gcc-teal-dark: #064E56;
+  --gcc-teal-soft: #E6F4F5;
+  --gcc-gold: #C89328;
+  --gcc-gold-bright: #E5B24C;
+  --gcc-gold-soft: #FBF2DD;
+  --gcc-sky: #EDF6FC;
+  --gcc-ivory: #FDFBF6;
+  --gcc-white: #FFFFFF;
+  --gcc-text: #1E293B;
+  --gcc-muted: #52627A;
+  --gcc-border: #DCE6F0;
+  --gcc-radius-lg: 22px;
+  --gcc-radius-md: 14px;
+  --gcc-radius-sm: 10px;
+  --gcc-shadow-card: 0 18px 48px rgba(10, 38, 71, 0.10);
+  --gcc-shadow-soft: 0 10px 28px rgba(10, 38, 71, 0.06);
+  --gcc-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --gcc-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body.zuvio-gcc-page {
+  margin: 0;
+  font-family: var(--gcc-font-sans);
+  color: var(--gcc-text);
+  background-color: var(--gcc-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gcc-container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.gcc-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(220, 230, 240, 0.85);
+}
+
+.gcc-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+}
+
+.gcc-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.gcc-header-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.gcc-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.gcc-nav a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gcc-navy);
+  transition: color 0.2s ease;
+}
+
+.gcc-nav a:hover {
+  color: var(--gcc-teal);
+}
+
+.gcc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gcc-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  min-height: 46px;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.gcc-btn-teal {
+  background: linear-gradient(135deg, var(--gcc-navy) 0%, var(--gcc-teal) 100%);
+  color: var(--gcc-white);
+  box-shadow: 0 8px 22px rgba(10, 108, 116, 0.24);
+}
+
+.gcc-btn-teal:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(10, 108, 116, 0.32);
+}
+
+.gcc-btn-gold {
+  background: linear-gradient(135deg, #D9A135 0%, #EBC365 100%);
+  color: var(--gcc-navy-dark);
+  box-shadow: 0 8px 22px rgba(200, 147, 40, 0.28);
+}
+
+.gcc-btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(200, 147, 40, 0.36);
+}
+
+.gcc-btn-outline {
+  background: var(--gcc-white);
+  color: var(--gcc-navy);
+  border: 1.8px solid var(--gcc-navy);
+}
+
+.gcc-btn-outline:hover {
+  background: var(--gcc-sky);
+  transform: translateY(-1px);
+}
+
+.gcc-menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--gcc-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--gcc-navy);
+  cursor: pointer;
+}
+
+.gcc-mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 24px 20px;
+  background: var(--gcc-white);
+  border-top: 1px solid var(--gcc-border);
+}
+
+.gcc-mobile-drawer.is-open {
+  display: flex;
+}
+
+.gcc-mobile-drawer a {
+  padding: 10px 4px;
+  font-weight: 600;
+  color: var(--gcc-navy);
+  border-bottom: 1px solid #F1F5F9;
+}
+
+/* ==========================================================================
+   SECTION 1: MAIN HERO — EVERY CHILD BELONGS (FULL-BLEED BACKGROUND)
+   ========================================================================== */
+.gcc-hero {
+  position: relative;
+  background-color: #FAF6EC;
+  background-image: url('/assets/images/gcc-landing/gcc-inclusive-learning.webp');
+  background-size: auto 100%;
+  background-position: 50% bottom;
+  background-repeat: no-repeat;
+  padding: 40px 0 0;
+  overflow: hidden;
+  border-bottom: none;
+}
+
+.gcc-hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 253, 248, 0.99) 0%,
+    rgba(255, 253, 248, 0.94) 24%,
+    rgba(255, 253, 248, 0.42) 34%,
+    rgba(255, 253, 248, 0.0) 44%,
+    rgba(255, 253, 248, 0.0) 74%,
+    rgba(255, 253, 248, 0.20) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gcc-hero-container {
+  max-width: 1400px;
+}
+
+.gcc-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(340px, 395px) minmax(320px, 1fr) minmax(325px, 360px);
+  gap: 20px;
+  align-items: center;
+  min-height: 545px;
+  padding-bottom: 24px;
+}
+
+.gcc-hero-belongs-h1 {
+  margin: 0 0 18px;
+  font-family: var(--gcc-font-sans);
+  font-size: clamp(2.4rem, 3.6vw, 3.35rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.gcc-belongs-navy {
+  display: block;
+  color: var(--gcc-navy);
+}
+
+.gcc-belongs-gold-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gcc-belongs-gold {
+  color: #C89328;
+}
+
+.gcc-belongs-heart {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.gcc-gold-brush {
+  display: block;
+  width: 215px;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C89328 0%, #EBC365 75%, transparent 100%);
+  transform: rotate(-1.5deg);
+}
+
+.gcc-hero-circles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 26px;
+}
+
+.gcc-hero-circle-item {
+  text-align: center;
+  padding: 0 8px;
+  position: relative;
+}
+
+.gcc-hero-circle-item + .gcc-hero-circle-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: rgba(200, 147, 40, 0.28);
+}
+
+.gcc-circle-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  background: radial-gradient(circle at 35% 30%, #FFFDF7 0%, #FBF0D2 100%);
+  border: 1.5px solid rgba(200, 147, 40, 0.35);
+  color: #B8821D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(200, 147, 40, 0.14);
+}
+
+.gcc-hero-circle-item h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gcc-navy);
+  line-height: 1.3;
+}
+
+.gcc-hero-wave-wrap {
+  position: relative;
+  z-index: 3;
+  margin-top: -12px;
+}
+
+.gcc-wave-svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+.gcc-hero-wave-wrap .gcc-trust-bar {
+  border-top: none;
+  padding: 18px 0 26px;
+  background: linear-gradient(90deg, #044149 0%, #064E56 50%, #085E67 100%);
+}
+
+.gcc-trust-pill small {
+  font-size: 0.76rem;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   SECTION 2: WHY CHOOSE ZUVIO GLOBAL SCHOOL? (EXACT REFERENCE DESIGN)
+   ========================================================================== */
+.gcc-why-v2 {
+  position: relative;
+  background-color: #FAF9F5;
+  padding: 64px 0 56px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gcc-border);
+}
+
+.gcc-why-v2-bg {
+  position: absolute;
+  top: 0;
+  left: -18%;
+  width: 118%;
+  height: 70%;
+  background-image: url('/assets/images/gcc-landing/gcc-why-zuvio.webp');
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gcc-why-v2-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 35% 50% at 54% 28%,
+      rgba(255, 254, 250, 0.96) 0%,
+      rgba(255, 254, 250, 0.86) 58%,
+      rgba(255, 254, 250, 0.0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(250, 249, 245, 0.08) 0%,
+      rgba(250, 249, 245, 0.04) 44%,
+      rgba(250, 249, 245, 0.94) 64%,
+      #FAF9F5 76%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gcc-why-v2-top {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 44px;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gcc-why-v2-h2 {
+  margin: 0 0 10px;
+  font-family: var(--gcc-font-serif);
+  font-size: clamp(2.15rem, 3.5vw, 3.25rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.gcc-why-navy {
+  display: block;
+  color: #0A2647;
+}
+
+.gcc-why-teal {
+  display: block;
+  color: #085A68;
+}
+
+.gcc-why-gold-brush {
+  display: block;
+  width: 210px;
+  height: 5px;
+  border-radius: 999px;
+  margin: 4px auto 18px;
+  background: linear-gradient(90deg, transparent 0%, #D5A13B 35%, #EBC365 65%, transparent 100%);
+  transform: rotate(-1.2deg);
+}
+
+.gcc-why-v2-sub {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #1E293B;
+  line-height: 1.6;
+  max-width: 560px;
+  font-weight: 500;
+}
+
+.gcc-why-cards-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.gcc-why-v2-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(220, 230, 240, 0.95);
+  border-radius: 18px;
+  padding: 22px 14px 20px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(10, 38, 71, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gcc-why-v2-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(10, 38, 71, 0.13);
+}
+
+.gcc-why-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gcc-why-circle-teal {
+  background: #E4F4F4;
+  color: #0A6C74;
+}
+
+.gcc-why-circle-gold {
+  background: #FBF1D6;
+  color: #C48B22;
+}
+
+.gcc-why-v2-card h3 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0A2647;
+  line-height: 1.25;
+}
+
+.gcc-why-v2-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   SECTION 3: A SCHOOL THAT FITS YOUR GLOBAL LIFESTYLE (EXACT REFERENCE DESIGN)
+   ========================================================================== */
+.gcc-lifestyle-v2 {
+  position: relative;
+  background-color: #EDF6FC;
+  padding: 64px 0 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gcc-border);
+}
+
+.gcc-lifestyle-v2-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/images/gcc-landing/gcc-global-lifestyle.webp');
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gcc-lifestyle-v2-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(237, 246, 252, 0.0) 0%,
+    rgba(237, 246, 252, 0.0) 42%,
+    rgba(237, 246, 252, 0.72) 52%,
+    rgba(242, 249, 253, 0.94) 64%,
+    rgba(247, 251, 254, 0.97) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gcc-lifestyle-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.85fr) minmax(560px, 1.15fr);
+  gap: 32px;
+  align-items: center;
+  min-height: 495px;
+  padding-bottom: 36px;
+}
+
+.gcc-lifestyle-right {
+  padding-left: 12px;
+}
+
+.gcc-lifestyle-h2 {
+  margin: 0 0 18px;
+  font-family: var(--gcc-font-sans);
+  line-height: 1.15;
+}
+
+.gcc-lifestyle-line1 {
+  display: block;
+  font-size: clamp(2.15rem, 3.6vw, 3.3rem);
+  font-weight: 800;
+  color: #0A2647;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.gcc-lifestyle-pill-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gcc-lifestyle-gold-pill {
+  display: inline-block;
+  padding: 8px 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E8BF5B 0%, #F4D57F 55%, #E4B242 100%);
+  color: #0A2647;
+  font-size: clamp(1.7rem, 2.8vw, 2.55rem);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.015em;
+  box-shadow: 0 8px 22px rgba(200, 147, 40, 0.24);
+}
+
+.gcc-lifestyle-plane {
+  flex-shrink: 0;
+  margin-top: -18px;
+}
+
+.gcc-lifestyle-sub {
+  margin: 0 0 30px;
+  font-size: 1.12rem;
+  color: #1E293B;
+  font-weight: 500;
+  max-width: 560px;
+  line-height: 1.55;
+}
+
+.gcc-lifestyle-cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gcc-life-card {
+  background: rgba(255, 253, 248, 0.95);
+  border: 1px solid rgba(220, 230, 240, 0.9);
+  border-radius: 18px;
+  padding: 22px 12px 20px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(10, 38, 71, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gcc-life-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(10, 38, 71, 0.13);
+}
+
+.gcc-life-icon {
+  color: #085E67;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.gcc-life-card h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0A2647;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   SECTION 4: ACADEMIC CONTINUITY (EXACT REFERENCE DESIGN)
+   ========================================================================== */
+.gcc-academic-v2 {
+  position: relative;
+  background-color: #FAF8F3;
+  padding: 64px 0 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gcc-border);
+}
+
+.gcc-academic-v2-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 66%;
+  height: 76%;
+  background-image: url('/assets/images/gcc-landing/gcc-academic-continuity.webp');
+  background-size: cover;
+  background-position: right 18%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gcc-academic-v2-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      #FFFFFF 0%,
+      #FDFBF7 33%,
+      rgba(253, 251, 247, 0.92) 41%,
+      rgba(253, 251, 247, 0.15) 53%,
+      rgba(253, 251, 247, 0.0) 64%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(250, 248, 243, 0.0) 50%,
+      rgba(250, 248, 243, 0.92) 68%,
+      #FAF8F3 80%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gcc-academic-v2-top {
+  min-height: 315px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.gcc-academic-v2-copy {
+  max-width: 510px;
+}
+
+.gcc-academic-v2-h2 {
+  margin: 0 0 14px;
+  font-family: var(--gcc-font-serif);
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  line-height: 1.12;
+  font-weight: 800;
+  color: #084C61;
+  letter-spacing: -0.02em;
+}
+
+.gcc-academic-gold-line {
+  display: block;
+  width: 115px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D5A13B 0%, #F0D189 100%);
+  margin-bottom: 16px;
+}
+
+.gcc-academic-v2-sub {
+  margin: 0;
+  font-size: 1.04rem;
+  color: #2C3E50;
+  line-height: 1.6;
+  max-width: 470px;
+}
+
+.gcc-academic-cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.gcc-acad-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(220, 230, 240, 0.95);
+  border-radius: 18px;
+  padding: 22px 18px;
+  box-shadow: 0 14px 36px rgba(10, 38, 71, 0.08);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gcc-acad-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(10, 38, 71, 0.13);
+}
+
+.gcc-acad-card-teal::after {
+  content: '';
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 96px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(10, 108, 116, 0.14) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.gcc-acad-card-gold::after {
+  content: '';
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 96px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(213, 161, 59, 0.18) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.gcc-acad-icon {
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.gcc-acad-icon-teal {
+  color: #0A6C74;
+}
+
+.gcc-acad-icon-gold {
+  color: #C89328;
+}
+
+.gcc-acad-body h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #06394D;
+  line-height: 1.25;
+}
+
+.gcc-acad-body p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.gcc-acad-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.gcc-cta-flank {
+  flex: 1 1 120px;
+  max-width: 240px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(200, 147, 40, 0.65) 50%, transparent 100%);
+}
+
+.gcc-acad-cta-btn {
+  padding: 14px 32px;
+  font-size: 1rem;
+  background: linear-gradient(90deg, #064E56 0%, #0A6C74 50%, #064E56 100%);
+  box-shadow: 0 12px 28px rgba(6, 78, 86, 0.28);
+}
+
+.gcc-acad-wave {
+  display: block;
+  width: 100%;
+  height: 64px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   FULL-BLEED BANNER SECTIONS (SECTIONS 3 & 4)
+   ========================================================================== */
+.gcc-banner-section {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 76px 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gcc-border);
+}
+
+.gcc-banner-global {
+  background-color: #F6F4EE;
+  background-image: url('/assets/images/gcc-landing/gcc-hero-banner.webp');
+  background-position: right center;
+}
+
+.gcc-banner-academic {
+  background-color: #FAF7F0;
+  background-image: url('/assets/images/gcc-landing/gcc-academic-continuity.webp');
+  background-position: right top;
+}
+
+.gcc-banner-why {
+  background-color: #F3F8FC;
+  background-image: url('/assets/images/gcc-landing/gcc-why-zuvio.webp');
+  background-position: center top;
+}
+
+.gcc-banner-veil-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 253, 248, 0.96) 0%,
+    rgba(255, 253, 248, 0.92) 38%,
+    rgba(255, 253, 248, 0.45) 60%,
+    rgba(255, 253, 248, 0.12) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gcc-banner-veil-top {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 248, 0.94) 0%,
+    rgba(255, 253, 248, 0.78) 38%,
+    rgba(255, 253, 248, 0.45) 65%,
+    rgba(255, 253, 248, 0.92) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gcc-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.gcc-banner-left-col {
+  max-width: 540px;
+}
+
+.gcc-banner-sub {
+  margin: 14px 0 24px;
+  font-size: 1.04rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.gcc-card-glass {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.gcc-section-mobile-img {
+  display: none;
+  width: 100%;
+  border-radius: var(--gcc-radius-lg);
+  border: 1px solid rgba(200, 147, 40, 0.28);
+  box-shadow: var(--gcc-shadow-card);
+  margin: 0 0 24px;
+}
+
+.gcc-hero-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gcc-hero-mobile-img {
+  display: none;
+  width: 100%;
+  border-radius: var(--gcc-radius-lg);
+  border: 1px solid rgba(200, 147, 40, 0.30);
+  box-shadow: var(--gcc-shadow-card);
+}
+
+.gcc-hero-trust-bar {
+  position: relative;
+  z-index: 3;
+}
+
+.gcc-badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F5E0AC 0%, #FDF2D5 100%);
+  color: var(--gcc-navy-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(200, 147, 40, 0.35);
+  margin-bottom: 14px;
+}
+
+.gcc-hero-h1 {
+  margin: 0 0 14px;
+  font-family: var(--gcc-font-serif);
+  font-size: clamp(1.9rem, 2.75vw, 2.55rem);
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--gcc-navy);
+  letter-spacing: -0.02em;
+}
+
+.gcc-hero-h1 .gcc-accent-teal {
+  color: var(--gcc-teal);
+  display: inline-block;
+  position: relative;
+}
+
+.gcc-gold-underline {
+  display: block;
+  width: 170px;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D9A135 0%, #F2CF7E 70%, transparent 100%);
+}
+
+.gcc-hero-sub {
+  margin: 0 0 20px;
+  font-size: 0.98rem;
+  color: #334155;
+  font-weight: 500;
+  max-width: 420px;
+}
+
+.gcc-hero-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.gcc-hero-feat {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(200, 147, 40, 0.25);
+  border-radius: var(--gcc-radius-md);
+  padding: 11px 10px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(10, 38, 71, 0.06);
+}
+
+.gcc-hero-feat-icon {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: var(--gcc-gold-soft);
+  color: var(--gcc-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gcc-hero-feat h3 {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gcc-navy);
+  line-height: 1.25;
+}
+
+.gcc-hero-feat p {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  color: var(--gcc-muted);
+  line-height: 1.3;
+}
+
+.gcc-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.gcc-hero-ctas .gcc-btn-pill {
+  padding: 11px 18px;
+  font-size: 0.88rem;
+}
+
+.gcc-visual-frame {
+  border-radius: var(--gcc-radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(200, 147, 40, 0.28);
+  box-shadow: var(--gcc-shadow-card);
+  background: var(--gcc-white);
+}
+
+.gcc-visual-frame img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   ENQUIRY FORM CARD (RIGHT COLUMN)
+   ========================================================================== */
+.gcc-form-card {
+  background: var(--gcc-white);
+  border-radius: var(--gcc-radius-lg);
+  padding: 30px 26px;
+  border: 1.5px solid rgba(200, 147, 40, 0.30);
+  box-shadow: var(--gcc-shadow-card);
+  position: sticky;
+  top: 96px;
+}
+
+.gcc-form-title {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--gcc-navy);
+  line-height: 1.25;
+}
+
+.gcc-form-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: var(--gcc-muted);
+}
+
+.gcc-form-group {
+  margin-bottom: 13px;
+}
+
+.gcc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gcc-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gcc-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--gcc-teal);
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.gcc-input,
+.gcc-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px 10px 42px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--gcc-navy);
+  background: #F8FAFC;
+  border: 1.4px solid #CBD5E1;
+  border-radius: var(--gcc-radius-sm);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.gcc-input:focus,
+.gcc-select:focus {
+  background: var(--gcc-white);
+  border-color: var(--gcc-teal);
+  box-shadow: 0 0 0 3px rgba(10, 108, 116, 0.14);
+}
+
+.gcc-phone-row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.gcc-code-select {
+  padding-left: 12px;
+  padding-right: 8px;
+  font-weight: 600;
+}
+
+.gcc-phone-input {
+  padding-left: 14px;
+}
+
+.gcc-submit-btn {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 50px;
+  font-size: 1rem;
+}
+
+.gcc-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.gcc-form-status {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--gcc-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.gcc-form-status.is-success {
+  display: block;
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.gcc-form-status.is-error {
+  display: block;
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.gcc-form-trust {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--gcc-muted);
+}
+
+/* ==========================================================================
+   SHARED SECTION STYLING
+   ========================================================================== */
+.gcc-section {
+  padding: 76px 0;
+}
+
+.gcc-section-cream {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 100%);
+  border-bottom: 1px solid var(--gcc-border);
+}
+
+.gcc-section-sky {
+  background: linear-gradient(180deg, #F2F8FC 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--gcc-border);
+}
+
+.gcc-section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 40px;
+}
+
+.gcc-section-h2 {
+  margin: 0 0 14px;
+  font-family: var(--gcc-font-serif);
+  font-size: clamp(1.85rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--gcc-navy);
+}
+
+.gcc-section-h2 span {
+  color: var(--gcc-teal);
+}
+
+.gcc-section-sub {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--gcc-muted);
+}
+
+.gcc-center-underline {
+  width: 150px;
+  height: 5px;
+  border-radius: 999px;
+  margin: 12px auto 16px;
+  background: linear-gradient(90deg, transparent 0%, #D9A135 50%, transparent 100%);
+}
+
+/* ==========================================================================
+   SECTION 2: ACADEMIC CONTINUITY
+   ========================================================================== */
+.gcc-showcase-wide {
+  max-width: 960px;
+  margin: 0 auto 38px;
+}
+
+.gcc-cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.gcc-card {
+  background: var(--gcc-white);
+  border: 1px solid var(--gcc-border);
+  border-radius: var(--gcc-radius-md);
+  padding: 24px 20px;
+  box-shadow: var(--gcc-shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gcc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gcc-shadow-card);
+}
+
+.gcc-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.gcc-icon-teal {
+  background: var(--gcc-teal-soft);
+  color: var(--gcc-teal);
+}
+
+.gcc-icon-gold {
+  background: var(--gcc-gold-soft);
+  color: var(--gcc-gold);
+}
+
+.gcc-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gcc-navy);
+  line-height: 1.3;
+}
+
+.gcc-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--gcc-muted);
+  line-height: 1.55;
+}
+
+.gcc-cta-center {
+  text-align: center;
+}
+
+/* ==========================================================================
+   SECTION 3: WHY CHOOSE ZUVIO (6 CARDS)
+   ========================================================================== */
+.gcc-cards-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.gcc-why-card {
+  background: var(--gcc-white);
+  border: 1px solid var(--gcc-border);
+  border-radius: var(--gcc-radius-md);
+  padding: 22px 14px;
+  text-align: center;
+  box-shadow: var(--gcc-shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gcc-why-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gcc-shadow-card);
+}
+
+.gcc-why-card .gcc-card-icon {
+  margin: 0 auto 12px;
+  border-radius: 50%;
+}
+
+.gcc-why-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gcc-navy);
+  line-height: 1.3;
+}
+
+.gcc-why-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--gcc-muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   SECTION 4: EVERY CHILD BELONGS
+   ========================================================================== */
+.gcc-inclusive-section {
+  background: linear-gradient(135deg, #FDF9EE 0%, #F4F9FC 100%);
+  padding: 76px 0 0;
+}
+
+.gcc-inclusive-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 40px;
+  align-items: center;
+  padding-bottom: 56px;
+}
+
+.gcc-inclusive-title {
+  margin: 0 0 14px;
+  font-family: var(--gcc-font-serif);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--gcc-navy);
+}
+
+.gcc-inclusive-title .gcc-accent-gold {
+  color: var(--gcc-gold);
+}
+
+.gcc-inclusive-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 30px;
+}
+
+.gcc-inclusive-item {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(200, 147, 40, 0.25);
+  border-radius: var(--gcc-radius-md);
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(10, 38, 71, 0.05);
+}
+
+.gcc-inclusive-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  background: var(--gcc-gold-soft);
+  color: var(--gcc-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gcc-inclusive-item h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gcc-navy);
+  line-height: 1.3;
+}
+
+/* Signature Dark Teal Trust Wave Bar */
+.gcc-trust-bar {
+  background: linear-gradient(135deg, var(--gcc-navy-dark) 0%, var(--gcc-teal-dark) 60%, var(--gcc-teal) 100%);
+  color: var(--gcc-white);
+  border-top: 4px solid var(--gcc-gold-bright);
+  padding: 32px 0;
+}
+
+.gcc-trust-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.gcc-trust-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: 18px;
+  flex: 1 1 640px;
+}
+
+.gcc-trust-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.gcc-trust-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #F6DC93;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gcc-trust-cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  padding-left: 24px;
+}
+
+.gcc-trust-cta-box p {
+  margin: 0;
+  font-family: var(--gcc-font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #F6DC93;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.gcc-footer {
+  background: #F8FAFC;
+  border-top: 1px solid var(--gcc-border);
+  padding: 40px 0 28px;
+  color: var(--gcc-muted);
+  font-size: 0.9rem;
+}
+
+.gcc-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--gcc-border);
+}
+
+.gcc-footer-brand img {
+  height: 44px;
+  width: auto;
+  margin-bottom: 10px;
+}
+
+.gcc-footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.gcc-footer-contact a {
+  color: var(--gcc-navy);
+  font-weight: 600;
+}
+
+.gcc-footer-contact a:hover {
+  color: var(--gcc-teal);
+}
+
+.gcc-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  font-size: 0.85rem;
+}
+
+.gcc-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gcc-footer-links a:hover {
+  color: var(--gcc-navy);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .gcc-hero,
+  .gcc-banner-section {
+    background-image: none;
+    background: linear-gradient(135deg, #F3F8FD 0%, #FBF8F1 55%, #EEF6FA 100%);
+    padding-top: 36px;
+  }
+
+  .gcc-hero-bg-overlay,
+  .gcc-banner-veil-left,
+  .gcc-banner-veil-top,
+  .gcc-academic-v2-bg,
+  .gcc-academic-v2-veil,
+  .gcc-why-v2-bg,
+  .gcc-why-v2-veil,
+  .gcc-lifestyle-v2-bg,
+  .gcc-lifestyle-v2-veil {
+    display: none;
+  }
+
+  .gcc-lifestyle-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .gcc-lifestyle-right {
+    padding-left: 0;
+  }
+
+  .gcc-lifestyle-cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gcc-academic-v2-top,
+  .gcc-why-v2-top {
+    min-height: auto;
+  }
+
+  .gcc-academic-cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gcc-why-cards-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gcc-banner-left-col {
+    max-width: 100%;
+  }
+
+  .gcc-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-bottom: 36px;
+  }
+
+  .gcc-hero-mobile-img,
+  .gcc-section-mobile-img {
+    display: block;
+  }
+
+  .gcc-form-card {
+    position: static;
+    max-width: 620px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .gcc-cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gcc-cards-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gcc-inclusive-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gcc-trust-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gcc-trust-cta-box {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    padding-top: 18px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .gcc-container {
+    padding: 0 16px;
+  }
+
+  .gcc-nav,
+  .gcc-header-actions .gcc-btn-pill {
+    display: none;
+  }
+
+  .gcc-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gcc-hero {
+    padding: 32px 0 44px;
+  }
+
+  .gcc-hero-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gcc-hero-ctas {
+    flex-direction: column;
+  }
+
+  .gcc-hero-ctas .gcc-btn-pill {
+    width: 100%;
+  }
+
+  .gcc-form-card {
+    padding: 24px 18px;
+  }
+
+  .gcc-phone-row {
+    grid-template-columns: 114px minmax(0, 1fr);
+  }
+
+  .gcc-section {
+    padding: 52px 0;
+  }
+
+  .gcc-cards-4,
+  .gcc-academic-cards-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .gcc-cta-flank {
+    display: none;
+  }
+
+  .gcc-cards-6,
+  .gcc-why-cards-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gcc-inclusive-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .gcc-trust-pills {
+    grid-template-columns: 1fr;
+  }
+}

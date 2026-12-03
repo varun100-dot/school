@@ -371,6 +371,19 @@ switch ($route) {
         include dirname(__FILE__) . '/pages/online-school.php';
         break;
 
+    case 'gcc-online-school':
+    case 'gcc-online-school/':
+    case 'gcc-online-school.php':
+        $request_path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+        if ($route === 'gcc-online-school' && substr($request_path, -1) !== '/' && !preg_match('/\.php$/i', $request_path)) {
+            $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
+            header('Location: /gcc-online-school/' . $qs, true, 301);
+            exit;
+        }
+        $page_slug = 'gcc-online-school';
+        include dirname(__FILE__) . '/pages/gcc-online-school.php';
+        break;
+
     case 'nursery-to-grade-12':
     case 'nursery-to-grade-12.php':
         $page_slug = 'nursery-to-grade-12';
